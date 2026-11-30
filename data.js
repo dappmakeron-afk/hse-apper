@@ -435,6 +435,19 @@ const TASK_LIBRARY = [
           "Only trained people erect, move, alter or dismantle scaffolds, under a competent person; retrain when the scaffold type or site hazards change"
         ],
         why: "OSHA 3755 summarises the scaffold requirements (29 CFR 1926.451 and 1926.454). The height thresholds are US figures; your site may set a lower trigger."
+      },
+      {
+        hazard: "Head knockers and knee knockers — protruding tube ends, braces and low obstructions along walkways",
+        likelihood: "Likely",
+        severity: "Major",
+        controls: [
+          "Walk the scaffold and the routes around it and look at them from head height and from knee height — tube ends, couplers, braces, ledgers, toeboard ends, hoses and cables are the usual culprits",
+          "Fix first: cut back or turn protruding tube ends, move braces out of the walking line, or raise the member above head height",
+          "If it can't be removed, pad or cap the exposed end and guard the approach so people can't walk into it",
+          "Mark whatever is left with high-visibility hazard tape or paint and a sign. This is a warning, not a fix — treat it as the temporary or last step, and re-check it at every scaffold inspection",
+          "Hard hats on and fastened — they protect the scalp but not the neck, and they don't make a head knocker acceptable. Check the area in poor light and at night, when people are least likely to see it"
+        ],
+        why: "Head and neck impacts from overhead obstructions are a common cause of concussion, and ducking or flinching on an elevated platform adds a fall risk. 'Head knocker' is the common name on scaffolds, and US Navy Safety Command guidance uses the same terms for overhead and low obstructions. The controls follow the hierarchy of controls in OSHA 3885: remove or engineer the hazard first, warn second, PPE last."
       }
     ],
     toolboxTalk: [
@@ -442,7 +455,8 @@ const TASK_LIBRARY = [
       "Confirm who erected/last inspected it and when",
       "Confirm the safe access point — never climb the frame",
       "Point out any incomplete sections or planking gaps",
-      "Confirm maximum load rating for the scaffold's intended use"
+      "Confirm maximum load rating for the scaffold's intended use",
+      "Walk the route at head height and knee height — any head knockers or knee knockers? Fix, pad or mark them before the crew uses it"
     ],
     ppe: ["Hard hat", "Safety boots", "Harness (erection/dismantling crew)", "Gloves"],
   },
@@ -3560,3 +3574,273 @@ const SITE_MATRIX_LINKS = {
   "man-lift": ["Working on a man-lift"],
   "compressed-air": ["Working with pressurized air"]
 };
+
+
+// ============================================================
+// HSSE TERMS — site slang and lesser-known working vocabulary.
+// Each entry says where the meaning was confirmed (src). Where it
+// reads "common industry usage", the term is widely used but the
+// exact meaning can differ by company or site — ask what yours means.
+// ============================================================
+const GLOSSARY_CATEGORIES = [
+  "Working at height & scaffolds",
+  "Overhead, line of fire & lifting",
+  "Permits, watches & authority",
+  "Isolation & stored energy",
+  "Hazardous areas, gas & fire",
+  "Incidents, reporting & analysis"
+];
+
+const GLOSSARY = [
+  // ---------- Working at height & scaffolds ----------
+  {
+    term: "Head knocker", aka: ["overhead obstruction"], cat: 0,
+    meaning: "Anything sticking out at head height that people can walk or climb into — scaffold tube ends, couplers and braces, low beams, pipework, cable trays, hanging hoses. The same word is used away from scaffolds for any low overhead obstruction.",
+    onsite: "Walk the route and look at it from head height. Fix it first (cut back, turn the tube, raise it above head height), pad or cap it if you can't, and only then lean on hazard tape or paint to warn people. Tape warns — it doesn't remove the hazard — and a hard hat protects the scalp, not the neck. See the Scaffolding task.",
+    src: "Term confirmed in US Navy Safety Command guidance and in BIC Magazine on scaffold planning. The control order follows the hierarchy of controls in OSHA 3885."
+  },
+  {
+    term: "Knee knocker", aka: ["shin buster"], cat: 0,
+    meaning: "The low-level version of a head knocker: a pipe, brace, ledger, base plate, hose, cable or equipment edge at knee or shin height in a walking path.",
+    onsite: "Check walkways at knee height as well, especially in poor light and at night. Remove it, cover it or mark it, and keep hoses and cables off the floor.",
+    src: "'Knee knocker' confirmed in US Navy Safety Command guidance. 'Shin buster' is common industry usage."
+  },
+  {
+    term: "Yo-yo", aka: ["retractable lifeline", "self-retracting lifeline", "SRL"], cat: 0,
+    meaning: "Scaffold-crew slang for a self-retracting lifeline: a spring-loaded line on an overhead anchor that pays out as you move and locks if you fall — the line winds in and out like a yo-yo.",
+    onsite: "Clip your harness to it when climbing or working where fall arrest is required. Check the anchor, the line and the inspection tag before use, and don't share one line between two people.",
+    src: "'Yo-yo' used for the fall-arrest anchor in scaffold planning (BIC Magazine) and in US court records on scaffold falls. The device description is common industry usage."
+  },
+  {
+    term: "Birdcage scaffold", aka: ["large-area scaffold"], cat: 0,
+    meaning: "A scaffold built across the whole floor area of a room, with standards (uprights) in a grid, so a crew can work under a ceiling or roof across its full width. OSHA calls this a large-area scaffold.",
+    onsite: "Common on ceiling and soffit jobs indoors. Check the floor can carry it, keep every platform fully decked with edge protection, and keep exits and escape routes through it clear. See the Ceiling tasks.",
+    src: "OSHA scaffold glossary (large area scaffold). 'Birdcage' is common industry usage."
+  },
+  {
+    term: "Scaffold tag (green / yellow / red)", aka: ["handover certificate", "scaff tag"], cat: 0,
+    meaning: "A tag at each access point showing the scaffold's status: green means inspected and safe for use, yellow means caution (modified, or special conditions apply), red means danger — not to be used, for example while it is being erected or dismantled or after it has been found unfit.",
+    onsite: "No tag, or a tag you don't understand, means don't use it. Colour systems differ between sites, so learn your host's.",
+    src: "Scaffold tagging guidance (SafetyCulture); UK practice uses a handover certificate (Scaff Hub). Colours vary by site."
+  },
+  {
+    term: "Standard, ledger, transom, bay, lift", aka: ["scaffold parts"], cat: 0,
+    meaning: "A standard is a vertical tube. A ledger is a horizontal tube along the length of the scaffold. A transom is a horizontal tube across it, similar to what OSHA calls a bearer or putlog. A bay is the space between two standards. A lift is one complete working level.",
+    onsite: "Use the scaffolder's words when you report a defect: 'second lift, third bay, missing ledger' can be found and fixed; 'that bit up there' can't.",
+    src: "UK scaffold terminology (Scaff Hub) and the OSHA scaffold glossary. US and UK words differ."
+  },
+  {
+    term: "Bump cap", aka: ["hard hat vs bump cap"], cat: 0,
+    meaning: "A light cap that protects against knocking your head on fixed objects. It is not a substitute for an industrial hard hat where things can fall on you or where electrical hazards apply.",
+    onsite: "Where the only hazard is bumping, a bump cap helps. Around lifting, overhead work or plant, wear a hard hat. Neither one fixes a head knocker — fix or cover the obstruction, and follow your site's head protection rule.",
+    src: "Common industry usage."
+  },
+
+  // ---------- Overhead, line of fire & lifting ----------
+  {
+    term: "Dropped objects (DROPS)", aka: ["DROPS", "dropped object prevention"], cat: 1,
+    meaning: "Anything that can fall from height onto people below — tools, bolts, planks, fittings. DROPS is the shorthand for dropped-objects prevention.",
+    onsite: "Tether tools, secure loose items, use toeboards and nets, barricade the area below and keep people out, and report potential dropped objects — loose items overhead — before they fall.",
+    src: "Offshore and oil-and-gas safety guidance (Rigzone) and industry Life-Saving Rules."
+  },
+  {
+    term: "Line of fire", aka: ["in the line of fire"], cat: 1,
+    meaning: "The path along which something could strike you: moving equipment and vehicles, swinging or falling loads, released pressure, dropped objects.",
+    onsite: "Position yourself so that if something goes wrong it doesn't reach you, and use barriers and exclusion zones. Line-of-fire hazards can appear as the job progresses, so keep looking, and make sure drivers and operators can see you.",
+    src: "Oil and gas industry Life-Saving Rules."
+  },
+  {
+    term: "Exclusion zone", aka: ["red zone", "no-go zone", "drop zone"], cat: 1,
+    meaning: "A marked area nobody enters unless the task requires it and the controls are in place — under a lift, in a crane's swing, below overhead work, around pressurised test lines.",
+    onsite: "Barricade it, sign it and tell people where its edge is. If someone must enter, stop the hazardous activity first.",
+    src: "Offshore crane and coiled-tubing safety guidance (Rigzone) use 'exclusion zone' and 'red zone'."
+  },
+  {
+    term: "Tag line", aka: ["taglines"], cat: 1,
+    meaning: "A rope attached to a suspended load so a person can steer it and stop it turning without standing under it.",
+    onsite: "Use a tag line on suspended loads where the procedure says. Keep it non-conductive, never wrap it round your hands or arms, and let go if the load moves unexpectedly.",
+    src: "Offshore crane safety guidance (Rigzone): tag lines mandatory on suspended loads, non-conductive, not coiled around hands or arms."
+  },
+  {
+    term: "Swing radius", aka: ["swing zone", "tail swing"], cat: 1,
+    meaning: "The area a crane, excavator or suspended load can sweep as it rotates, including the tail swing of the machine's counterweight.",
+    onsite: "Barricade the whole radius — including the tail swing against walls and structures, which is where people get crushed.",
+    src: "Common industry usage."
+  },
+  {
+    term: "Pinch point", aka: ["caught-between"], cat: 1,
+    meaning: "Any place where two things can close on a body part — rotating parts, a load against a structure, doors, hands between a load and its support.",
+    onsite: "Think about where your hands are before anything moves. Use tools and tag lines instead of your hands, and call out before moving a load.",
+    src: "Offshore crane toolbox guidance (Rigzone) lists pinch points. Common usage."
+  },
+
+  // ---------- Permits, watches & authority ----------
+  {
+    term: "Hole watch", aka: ["standby man", "confined space attendant", "man watch", "safety watch"], cat: 2,
+    meaning: "The person stationed outside a confined space who monitors the people inside, keeps a record of who is in, controls who can enter, and raises the alarm and starts rescue — without going in.",
+    onsite: "The watch stays outside until relieved, has no other duties, keeps communication with the entrants, and is trained and briefed — not simply the newest person on the crew. See the Confined Space task.",
+    src: "OSHA 29 CFR 1910.146 (attendant), as reported by ISHN and API's Rules to Live By. 'Standby man' is common in Gulf-region practice."
+  },
+  {
+    term: "Fire watch", aka: ["firewatch"], cat: 2,
+    meaning: "A person assigned during hot work to watch for fire, sparks and slag, sound the alarm and use a fire extinguisher. The watch often continues after the work has stopped.",
+    onsite: "Know the extinguisher, the alarm and the escape route. Watch above, below and behind walls where sparks can travel, and stay for as long as the permit sets after the work ends. No other duties.",
+    src: "API's Rules to Live By (fire watch duties). The after-work period is set by the permit and site procedure."
+  },
+  {
+    term: "Stop Work Authority (SWA)", aka: ["stop work", "time out", "SWA"], cat: 2,
+    meaning: "The right and the duty of every worker to stop a job they believe is unsafe, without fear of blame or reprisal.",
+    onsite: "Stop, make safe, tell the supervisor and the permit issuer, and restart only when the concern is resolved. Supervisors should thank people for stopping work, not penalise them. This is a company programme alongside — not instead of — the statutory right to refuse unsafe work (see the OSH Act tab).",
+    src: "API's Rules to Live By and industry guidance on SIMOPS and stop work authority (Arthur J. Gallagher)."
+  },
+  {
+    term: "SIMOPS", aka: ["simultaneous operations"], cat: 2,
+    meaning: "Different crews doing different jobs in the same area at the same time — for example hot work below overhead work, or a lift beside a line break.",
+    onsite: "The risk sits at the interfaces. Identify them before work starts, coordinate through one permit authority, and use stop work authority when the sequence changes.",
+    src: "Industry guidance on SIMOPS and stop work authority (Arthur J. Gallagher) and Rigzone."
+  },
+  {
+    term: "JSA / JHA / JSB / toolbox talk", aka: ["job safety analysis", "job hazard analysis", "job safety briefing", "tailgate talk", "take 5", "LMRA"], cat: 2,
+    meaning: "Different names for the same habit: break the job into steps, name the hazard in each, and agree the controls before starting. JHA and JSA are the same technique; a JSB or toolbox talk is the briefing where the crew hears and agrees it. 'Take 5' or a last-minute risk assessment is the short check just before starting.",
+    onsite: "In Fieldwise the JHA tab is the analysis and the Toolbox Talk tab is the briefing. A safe work permit may require a JSB before each revalidation.",
+    src: "OSHA 3885 (JHA, also called JSA) and permit wording (JSB). 'Take 5' and 'tailgate talk' are common usage."
+  },
+  {
+    term: "Competent person / authorised person", aka: ["competent person", "authorised person"], cat: 2,
+    meaning: "Competent person, in OSHA's wording: someone who can identify existing and predictable hazards and has the authority to take prompt corrective action. Authorised person: someone formally allowed to do a specific thing, such as issue a permit or enter a space.",
+    onsite: "A safe work permit asks for both declarations — the competent person who inspected the area, and the authorised person who issues the permit. Don't sign as 'competent' for hazards you can't recognise.",
+    src: "OSHA definition of competent person (29 CFR 1926.32). Permit layout (CSWP-style form)."
+  },
+  {
+    term: "Hot, cold and live work", aka: ["permit task types"], cat: 2,
+    meaning: "Hot work makes sparks, flame or heat that could ignite something. Cold work doesn't. Live work is work on equipment that is still energised. These are the task-type boxes on a safe work permit.",
+    onsite: "Some 'cold' tools make sparks — a grinder is the classic — so check the Tools tab classification. Live work normally needs special justification and approval.",
+    src: "Permit layout; Fieldwise Tools tab."
+  },
+
+  // ---------- Isolation & stored energy ----------
+  {
+    term: "Lock, tag, try", aka: ["LOTO", "try-start", "zero energy"], cat: 3,
+    meaning: "Apply the lock and tag, then try to start or operate the equipment to prove the isolation works — the 'try'. Zero energy means all stored energy (electrical, pressure, spring, gravity, thermal) has been released or restrained.",
+    onsite: "Do the try from a safe position and return the controls to off afterwards. If it starts, the isolation has failed — stop and fix it. See the Lockout / Tagout task.",
+    src: "OSHA lockout/tagout fact sheet 3529 (control of hazardous energy). The 'try' step is standard LOTO practice."
+  },
+  {
+    term: "Prove–test–prove", aka: ["test before touch", "live-dead-live"], cat: 3,
+    meaning: "Test your tester on a known live source, test the equipment you've isolated, then test the tester on the known source again to confirm it still works.",
+    onsite: "Only a tester proven working before and after can tell you something is dead. Never rely on a switch position alone.",
+    src: "Common electrical safe-work practice."
+  },
+  {
+    term: "Double block and bleed (DBB)", aka: ["DBB"], cat: 3,
+    meaning: "Two closed valves in line with an open vent or drain between them, so a leak past the first valve vents away instead of reaching the work.",
+    onsite: "Check the bleed is open and clear. One valve alone isn't positive isolation for most intrusive work — follow your site's isolation standard.",
+    src: "Common process-industry usage."
+  },
+  {
+    term: "Blind / spade / spectacle blind", aka: ["blinding", "blanking", "spade"], cat: 3,
+    meaning: "A solid plate fitted in a pipeline to physically stop flow — positive isolation. A spectacle blind is a figure-eight plate with an open ring and a solid disc that can be swung into position.",
+    onsite: "Confirm it is the right rating, fitted, tagged and on the isolation certificate — and record when it comes out. A forgotten blind is a start-up problem. The permit's 'Blinded/Screened' box relates to this.",
+    src: "Common process-industry usage."
+  },
+  {
+    term: "Dead leg", aka: ["trapped pressure", "stagnant line"], cat: 3,
+    meaning: "A branch or section of pipe with no flow, where product, pressure, water or corrosion can sit unseen — behind a closed valve, at low points, in unused connections.",
+    onsite: "Expect liquid and pressure at low points and dead legs when you open a line. Drain and vent them, and stand beside the joint, not in front of it.",
+    src: "Common process-industry usage."
+  },
+  {
+    term: "Line break", aka: ["breaking containment", "line breaking", "opening up"], cat: 3,
+    meaning: "Opening a pipe, flange, valve or vessel that has held process fluid. It carries its own risks — trapped pressure, residual product, vapours — and usually its own permit.",
+    onsite: "Isolate, depressurise, drain, flush and prove first. Loosen away from your body and open slowly, with spill control and PPE ready.",
+    src: "Line-breaking permits listed in oil and gas safe-work guidance (Rigzone)."
+  },
+  {
+    term: "Hot tap", aka: ["hot tapping"], cat: 3,
+    meaning: "Connecting a new branch to a pipe or vessel while it is in service and under pressure, by welding and cutting through the live wall. A highly controlled job done under its own procedure.",
+    onsite: "It is not ordinary hot work: the permit, engineering approval and fire watch are specific to it. If it's mentioned on a job, ask who owns the procedure.",
+    src: "API's Rules to Live By lists hot tapping among hot work activities."
+  },
+
+  // ---------- Hazardous areas, gas & fire ----------
+  {
+    term: "Four-gas meter / LEL", aka: ["four-gas", "%LEL", "explosimeter", "gas test"], cat: 4,
+    meaning: "A four-gas meter usually measures oxygen, flammable gas (as %LEL), carbon monoxide and hydrogen sulphide. LEL is the lowest concentration of a flammable gas or vapour in air that can burn; %LEL says how close the air is to that.",
+    onsite: "Test before entry and hot work and keep testing as the permit says. Know your site's action levels — and know which gases your meter covers: a standard four-gas meter does not detect ammonia unless it has a sensor for it.",
+    src: "Common industry usage; testing frequency is set by the permit and site procedure."
+  },
+  {
+    term: "Ex-rated equipment", aka: ["intrinsically safe", "explosion-proof", "ATEX", "classified area", "hazardous area"], cat: 4,
+    meaning: "Equipment built and certified so it can't ignite a flammable atmosphere in a hazardous (classified) area. Areas are classified by zone, or by class and division, depending on the system your site follows.",
+    onsite: "Use only equipment marked for the area's classification. A phone, torch or tool that is fine in the workshop can be an ignition source in a classified area — ask if you're not sure of the classification.",
+    src: "Ex-rated tools and ignition control in oil and gas maintenance guidance (Rigzone). Classification systems vary."
+  },
+  {
+    term: "Bump test", aka: ["calibration", "function check"], cat: 4,
+    meaning: "A bump test briefly exposes a gas detector to test gas to confirm its sensors respond and its alarms work. A calibration adjusts the instrument's readings against a known gas concentration.",
+    onsite: "Bump test before each day's use, or as your site requires, and don't use a detector that fails. Check its calibration date too.",
+    src: "Fire and gas detector bump tests in routine oil and gas maintenance guidance (Rigzone). Frequency follows the manufacturer and the site."
+  },
+  {
+    term: "NFPA 704 diamond", aka: ["hazard diamond", "fire diamond"], cat: 4,
+    meaning: "A four-part diamond on tanks, stores and doors: blue is health, red is fire (flammability), yellow is reactivity (instability), and white is for special hazards. The first three are rated 0 (no hazard) to 4 (most severe).",
+    onsite: "It tells you at a glance how dangerous the contents are. Special symbols include OX for an oxidiser and a crossed-through W for 'reacts with water — use no water'; some wall charts add ACID, ALK and COR. Some charts also list 'recommended protection' for each rating — treat that as a guide only, and take the actual PPE from the SDS and your site rules.",
+    src: "NFPA 704 as commonly displayed on wall charts."
+  },
+
+  // ---------- Incidents, reporting & analysis ----------
+  {
+    term: "Near miss", aka: ["close call", "near hit"], cat: 5,
+    meaning: "An event that could have caused injury, illness or damage but didn't. Some sites prefer 'near hit', because something nearly hit someone and it did happen.",
+    onsite: "Report them. They show where hazards aren't controlled, and the same event with different timing would be an injury. Reward reporting rather than blaming.",
+    src: "OSHA 3885 (close call / near miss). 'Near hit' is common usage."
+  },
+  {
+    term: "HIPO / SIF", aka: ["high-potential incident", "serious injury or fatality"], cat: 5,
+    meaning: "HIPO: an incident or near miss that could reasonably have caused a fatality or life-changing injury, whatever the actual outcome. SIF: a serious injury or fatality, or an event with the potential for one. Companies draw the line differently.",
+    onsite: "Investigate a HIPO like an injury — the lesson is in the potential, not the outcome.",
+    src: "Common industry usage; definitions vary by company."
+  },
+  {
+    term: "FAC / MTC / RWC / LTI / TRIR", aka: ["first aid case", "medical treatment case", "restricted work case", "lost time injury", "recordable"], cat: 5,
+    meaning: "First aid case, medical treatment case, restricted work case and lost-time injury are grades of injury used in company reporting. TRIR (total recordable incident rate) counts recordable cases per 200,000 hours worked, on the US basis.",
+    onsite: "Know which grades your site's report form uses — the grade often decides who is told and how fast. These company grades are separate from the statutory reporting clocks in the OSH Act (see the OSH Act tab, ss.46/46A).",
+    src: "Common industry usage; TRIR basis follows US OSHA recordkeeping."
+  },
+  {
+    term: "Leading and lagging indicators", aka: ["leading indicators", "lagging indicators"], cat: 5,
+    meaning: "Lagging indicators measure what has already happened (injuries, claims). Leading indicators measure the preventive work done before harm — hazards and near misses reported, training completed, inspections done, time to close actions.",
+    onsite: "Count the good things as well as the injuries — it shows whether your controls are working before someone gets hurt.",
+    src: "OSHA 3885 (Recommended Practices for Safety and Health Programs)."
+  },
+  {
+    term: "Root cause / 5 Whys", aka: ["root cause analysis", "RCA", "5 whys"], cat: 5,
+    meaning: "Root cause analysis looks past the immediate cause to the system failures behind it. '5 Whys' means asking 'why?' repeatedly until you reach something you can fix.",
+    onsite: "If the answer is 'the worker made an error', keep asking: tools, time, training, supervision, design. See the Incident Investigation tab.",
+    src: "OSHA 3885 (root cause questions). '5 Whys' is common usage."
+  },
+  {
+    term: "Management of change (MOC) / PSSR", aka: ["MOC", "PSSR", "pre-start-up safety review"], cat: 5,
+    meaning: "MOC: a formal review of the hazards before changing equipment, materials, process or procedure. PSSR: a check before start-up after a change or shutdown that the safeguards are back in place and ready.",
+    onsite: "A 'small' change — removing a guard, swapping a hose, bypassing an alarm — is exactly what MOC is for. Don't start up until the barriers you removed are restored.",
+    src: "Common process-safety usage; PSSR listed in oil and gas maintenance guidance (Rigzone)."
+  },
+  {
+    term: "Safety-critical equipment (SCE)", aka: ["SCE", "safety critical element"], cat: 5,
+    meaning: "Equipment whose failure could cause, or fail to prevent, a major accident — relief valves, gas and fire detection, emergency shutdown, firewater, emergency power.",
+    onsite: "Isolating or bypassing it needs special approval, and it has to be restored and tested afterwards. Bypassing one 'for a minute' is a classic major-accident precursor.",
+    src: "SCE registers in oil and gas safety-management guidance (Rigzone)."
+  },
+  {
+    term: "Swiss cheese model", aka: ["layers of defence", "barriers"], cat: 5,
+    meaning: "A way of picturing defences as slices of cheese: each has holes, and an incident happens when the holes line up. It is why one barrier is never enough.",
+    onsite: "When you take one barrier away (an isolation, a guard, an alarm), the remaining ones must carry the load — and check them for holes.",
+    src: "James Reason's model; widely used in HSE training."
+  },
+  {
+    term: "5S", aka: ["housekeeping method"], cat: 5,
+    meaning: "Sort, set in order, shine, standardise, sustain — a housekeeping method.",
+    onsite: "Clear walkways and tool control reduce trip hazards and line-of-fire exposure, and make head knockers and knee knockers easier to spot.",
+    src: "Common lean and housekeeping usage; Rigzone links layout and 5S with fewer line-of-fire exposures."
+  }
+];

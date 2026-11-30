@@ -672,6 +672,64 @@ function renderBarricadesReference() {
     </div>`;
 }
 
+function termCard(t, showCat) {
+  const aka = t.aka && t.aka.length ? `<p class="term-aka">Also: ${t.aka.join(" · ")}</p>` : "";
+  return `
+    <div class="ref-card term-card">
+      <div class="ref-card-top">
+        <p class="ref-card-title">${t.term}</p>
+        ${showCat ? `<span class="act-badge">${GLOSSARY_CATEGORIES[t.cat]}</span>` : ""}
+      </div>
+      ${aka}
+      <p class="ref-card-desc">${t.meaning}</p>
+      <p class="ref-card-when"><b>On site:</b> ${t.onsite}</p>
+      <p class="term-src">${t.src}</p>
+    </div>`;
+}
+
+function termMatches(t, q) {
+  const hay = (t.term + " " + (t.aka || []).join(" ") + " " + t.meaning + " " + t.onsite).toLowerCase();
+  return q
+    .toLowerCase()
+    .split(/\s+/)
+    .filter(Boolean)
+    .every((w) => hay.includes(w));
+}
+
+function renderTermsList(query) {
+  const q = (query || "").trim();
+  if (!q) {
+    return (
+      `<p class="cswp-legend">${GLOSSARY.length} terms</p>` +
+      GLOSSARY_CATEGORIES.map((name, ci) => {
+        const items = GLOSSARY.filter((t) => t.cat === ci);
+        return items.length
+          ? `<p class="section-label" style="margin-top:18px;">${name}</p>` + items.map((t) => termCard(t, false)).join("")
+          : "";
+      }).join("")
+    );
+  }
+  const hits = GLOSSARY.filter((t) => termMatches(t, q));
+  return hits.length
+    ? `<p class="cswp-legend">${hits.length} of ${GLOSSARY.length} terms</p>` + hits.map((t) => termCard(t, true)).join("")
+    : `<p class="empty-state">No term matches "${q.replace(/</g, "&lt;")}". Try a shorter word, or the abbreviation.</p>`;
+}
+
+function renderTermsReference() {
+  const panel = document.getElementById("refpanel-terms");
+  if (!panel || typeof GLOSSARY === "undefined") return;
+  panel.innerHTML =
+    `<p class="section-label">Site slang and working vocabulary — what the words mean and how they apply</p>` +
+    `<p class="cswp-legend">Some of these are standard terms and some are site slang that differs between companies. Each entry says where the meaning was confirmed; where it says "common industry usage", ask what your site means by it.</p>` +
+    `<input type="search" class="search-input" id="termsSearch" placeholder="Search a term — e.g. head knocker, SRL, hole watch, DBB..." />` +
+    `<div id="termsList">${renderTermsList("")}</div>`;
+  const box = document.getElementById("termsSearch");
+  if (box)
+    box.addEventListener("input", () => {
+      document.getElementById("termsList").innerHTML = renderTermsList(box.value);
+    });
+}
+
 function renderLiftingReference() {
   const panel = document.getElementById("refpanel-lifting");
   const MONTHS = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
@@ -1338,6 +1396,7 @@ function renderReferenceIfNeeded() {
   renderPtwReference();
   renderEmergencyReference();
   renderLiftingReference();
+  renderTermsReference();
   referenceRendered = true;
 }
 

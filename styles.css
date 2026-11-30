@@ -1045,3 +1045,9 @@ button { font-family: inherit; }
 @media print {
   .cswp-legend, .cswp-sub, .cswp-none, .cswp-foot { color: #444 !important; }
 }
+
+
+/* ---------- HSSE Terms tab ---------- */
+.term-aka { font-size: 12px; color: var(--text-mute); margin: 2px 0 6px; }
+.term-src { font-size: 11px; color: var(--text-faint); margin: 8px 0 0; line-height: 1.5; font-style: italic; }
+@media print { .term-aka, .term-src { color: #444 !important; } }
