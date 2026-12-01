@@ -1051,3 +1051,34 @@ button { font-family: inherit; }
 .term-aka { font-size: 12px; color: var(--text-mute); margin: 2px 0 6px; }
 .term-src { font-size: 11px; color: var(--text-faint); margin: 8px 0 0; line-height: 1.5; font-style: italic; }
 @media print { .term-aka, .term-src { color: #444 !important; } }
+
+
+/* ---------- NFPA 704 reference card ---------- */
+.nfpa-figs { display: flex; flex-wrap: wrap; gap: 18px; align-items: center; justify-content: center; margin: 12px 0 8px; }
+.nfpa-fig { flex: 1 1 200px; max-width: 260px; text-align: center; }
+.nfpa-diamond { width: 100%; max-width: 200px; height: auto; }
+.nfpa-bar { border: 2px solid #111; border-radius: 4px; overflow: hidden; text-align: left; }
+.nfpa-bar-r { display: flex; align-items: center; gap: 8px; padding: 6px 8px; font-family: var(--font-display); font-size: 13px; letter-spacing: 0.04em; color: #fff; }
+.nfpa-bar-r.nfpa-spec { color: #1C1E1F; background: #fff; }
+.nfpa-bar-r.nfpa-react { color: #1C1E1F; }
+.nfpa-dot { width: 14px; height: 14px; border-radius: 50%; background: #fff; flex: 0 0 14px; }
+.nfpa-health { background: #2B5FA8; color: #fff; }
+.nfpa-fire { background: #C0304F; color: #fff; }
+.nfpa-react { background: #E8A736; color: #1C1E1F; }
+.nfpa-cap { font-size: 11px; color: var(--text-faint); margin: 6px 0 0; line-height: 1.4; }
+.nfpa-steps { margin: 6px 0 2px 18px; padding: 0; font-size: 13px; line-height: 1.55; }
+.nfpa-steps li { margin: 4px 0; }
+.nfpa-scale { border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; margin: 14px 0; background: var(--panel); }
+.nfpa-scale-h { padding: 8px 12px; font-family: var(--font-display); font-size: 16px; letter-spacing: 0.05em; }
+.nfpa-scale-c { font-size: 12px; opacity: 0.85; letter-spacing: 0.02em; }
+.nfpa-scale-sub { font-size: 12px; color: var(--text-mute); margin: 8px 12px 4px; }
+.nfpa-row { display: flex; gap: 10px; padding: 8px 12px; border-top: 1px solid var(--line); }
+.nfpa-num { flex: 0 0 30px; height: 30px; border-radius: 6px; display: flex; align-items: center; justify-content: center; font-family: var(--font-mono); font-weight: 700; font-size: 16px; }
+.nfpa-txt { font-size: 13px; line-height: 1.45; }
+.nfpa-txt b { display: block; }
+.nfpa-sub { display: block; font-size: 12px; color: var(--text-mute); margin-top: 2px; }
+.nfpa-status { display: block; font-size: 12px; color: var(--text-faint); }
+@media print {
+  .nfpa-sub, .nfpa-status, .nfpa-cap, .nfpa-scale-sub { color: #444 !important; }
+  .nfpa-scale { border-color: #999; }
+}

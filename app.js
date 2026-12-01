@@ -525,6 +525,79 @@ function renderOshActReference() {
     `<p class="ref-footnote">Summarised from the unofficial consolidated Act (Ministry of the Attorney General and Legal Affairs, updated to 31 Dec 2016). Always check the current authorised text at rgd.legalaffairs.gov.tt before relying on this for a legal or disciplinary matter.</p>`;
 }
 
+function nfpaScale(key, cls) {
+  const s = NFPA_704[key];
+  return `
+    <div class="nfpa-scale">
+      <div class="nfpa-scale-h nfpa-${cls}">${s.title} <span class="nfpa-scale-c">— ${s.colour}</span></div>
+      <p class="nfpa-scale-sub">${s.sub}</p>
+      ${s.rows
+        .map(
+          (r) => `
+      <div class="nfpa-row">
+        <span class="nfpa-num nfpa-${cls}">${r.n}</span>
+        <div class="nfpa-txt">
+          <b>${r.board}</b>
+          <span class="nfpa-sub">${key === "health" ? "Board's recommended protection: " : "Board's explanation: "}${r.guide}</span>
+          <span class="nfpa-sub"><i>NFPA 704:</i> ${r.std}</span>
+        </div>
+      </div>`
+        )
+        .join("")}
+    </div>`;
+}
+
+function renderNfpaCard() {
+  if (typeof NFPA_704 === "undefined") return "";
+  const diamond = `<svg class="nfpa-diamond" viewBox="0 0 220 220" role="img" aria-label="NFPA 704 diamond: fire in red at the top, health in blue on the left, reactivity in yellow on the right, special hazards in white at the bottom">
+    <polygon points="110,10 160,60 110,110 60,60" fill="#C0304F" stroke="#111" stroke-width="2"/>
+    <polygon points="10,110 60,60 110,110 60,160" fill="#2B5FA8" stroke="#111" stroke-width="2"/>
+    <polygon points="210,110 160,60 110,110 160,160" fill="#E8A736" stroke="#111" stroke-width="2"/>
+    <polygon points="110,210 60,160 110,110 160,160" fill="#FFFFFF" stroke="#111" stroke-width="2"/>
+    <text x="110" y="66" text-anchor="middle" font-size="11" font-weight="700" fill="#fff" font-family="Arial, sans-serif">FIRE</text>
+    <text x="58" y="114" text-anchor="middle" font-size="10" font-weight="700" fill="#fff" font-family="Arial, sans-serif">HEALTH</text>
+    <text x="160" y="114" text-anchor="middle" font-size="9" font-weight="700" fill="#1C1E1F" font-family="Arial, sans-serif">REACTIVITY</text>
+    <text x="110" y="164" text-anchor="middle" font-size="10" font-weight="700" fill="#1C1E1F" font-family="Arial, sans-serif">SPECIAL</text>
+  </svg>`;
+  const bar = `<div class="nfpa-bar" aria-label="Colour bar format of the same four hazards">
+    <div class="nfpa-bar-r nfpa-health"><span class="nfpa-dot"></span>HEALTH HAZARD</div>
+    <div class="nfpa-bar-r nfpa-fire"><span class="nfpa-dot"></span>FIRE HAZARD</div>
+    <div class="nfpa-bar-r nfpa-react"><span class="nfpa-dot"></span>REACTIVITY</div>
+    <div class="nfpa-bar-r nfpa-spec">SPECIFIC HAZARD</div>
+  </div>`;
+  const special = NFPA_704.special
+    .map((x) => `<li><b>${x.symbol}</b> — ${x.meaning} <span class="nfpa-status">${x.status}</span></li>`)
+    .join("");
+  return (
+    `<p class="section-label" style="margin-top:26px;">NFPA 704 hazard diamond and colour bar — how to read a hazard rating sign</p>` +
+    `<div class="ref-card nfpa-card">
+      <p class="ref-card-desc">The diamond you see on tanks, store doors and drum labels. Four colours, each with a number from <b>0 (no hazard)</b> to <b>4 (severe)</b> — except the white square, which holds a symbol, not a number.</p>
+      <div class="nfpa-figs">
+        <div class="nfpa-fig">${diamond}</div>
+        <div class="nfpa-fig">${bar}<p class="nfpa-cap">The same four colours as a bar. Each coloured row has a circle for its number, and the white row is for the special-hazard symbol.</p></div>
+      </div>
+      <p class="ref-card-title">Reading it in three steps</p>
+      <ol class="nfpa-steps">
+        <li><b>Find the colour</b> — blue is health, red is fire, yellow is reactivity, white is special hazards. On the diamond, red is at the top, blue on the left, yellow on the right and white at the bottom.</li>
+        <li><b>Read the number</b> — 0 is the least hazard and 4 the most. A 3 or 4 means stop and find out more.</li>
+        <li><b>Check the white square</b> for a symbol such as OX, W or SA.</li>
+      </ol>
+    </div>` +
+    nfpaScale("health", "health") +
+    nfpaScale("fire", "fire") +
+    nfpaScale("reactivity", "react") +
+    `<div class="ref-card">
+      <p class="ref-card-title">Special hazards (white square)</p>
+      <ul class="cswp-consider">${special}</ul>
+    </div>` +
+    `<div class="ref-card">
+      <p class="ref-card-title">Using the sign at work</p>
+      <ul class="cswp-consider">${NFPA_704.atWork.map((t) => `<li>${t}</li>`).join("")}</ul>
+      <p class="term-src">The rating lists and colour bar are transcribed from a wall rating guide. Where the board's wording is simpler than the standard — the health "recommended protection" column, the flash-point shortcuts for fire, and some of the special symbols — the card shows the NFPA 704 meaning alongside it. Check the current edition of NFPA 704 for the official text.</p>
+    </div>`
+  );
+}
+
 function renderSdsAndPictograms() {
   const sds = SDS_SECTIONS.map(
     (s) => `
@@ -568,6 +641,7 @@ function renderChemicalsReference() {
       <div class="ref-card-act">${ICONS.info}<span>${c.note}</span></div>
     </div>`
     ).join("") +
+    renderNfpaCard() +
     renderSdsAndPictograms() +
     `<p class="ref-footnote">Always defer to the specific product's Safety Data Sheet for exact figures, first-aid measures, and handling requirements — this is a quick-recognition reference, not a replacement for it.</p>`;
 }

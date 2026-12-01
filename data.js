@@ -3784,7 +3784,7 @@ const GLOSSARY = [
   {
     term: "NFPA 704 diamond", aka: ["hazard diamond", "fire diamond"], cat: 4,
     meaning: "A four-part diamond on tanks, stores and doors: blue is health, red is fire (flammability), yellow is reactivity (instability), and white is for special hazards. The first three are rated 0 (no hazard) to 4 (most severe).",
-    onsite: "It tells you at a glance how dangerous the contents are. Special symbols include OX for an oxidiser and a crossed-through W for 'reacts with water — use no water'; some wall charts add ACID, ALK and COR. Some charts also list 'recommended protection' for each rating — treat that as a guide only, and take the actual PPE from the SDS and your site rules.",
+    onsite: "It tells you at a glance how dangerous the contents are. NFPA 704's official special symbols are OX (oxidiser), a crossed-through W (reacts with water — use no water) and SA (simple asphyxiant gas); ACID, ALK, COR and the radiation trefoil appear on many wall charts but are not official. Some charts list 'recommended protection' for each health rating — treat that as a guide only, and take the actual PPE from the SDS and your site rules. The full reference card is in the Chemicals tab.",
     src: "NFPA 704 as commonly displayed on wall charts."
   },
 
@@ -3844,3 +3844,62 @@ const GLOSSARY = [
     src: "Common lean and housekeeping usage; Rigzone links layout and 5S with fewer line-of-fire exposures."
   }
 ];
+
+
+// ============================================================
+// NFPA 704 HAZARD DIAMOND — reference card
+// The board wording is transcribed from a wall rating guide (diamond,
+// colour bar, rating lists and the "Rating Explanation Guide").
+// "std" lines give the NFPA 704 meaning as summarised by fire-service
+// and university references; the board's wording is simplified in places.
+// Check the current edition of NFPA 704 for the official text.
+// ============================================================
+const NFPA_704 = {
+  health: {
+    title: "Health", colour: "Blue", sub: "How harmful an exposure is. The board's \"recommended protection\" lines are a chart simplification — take PPE from the SDS and your site rules, not from this number.",
+    rows: [
+      { n: 4, board: "Deadly", guide: "Special full protective suit and breathing apparatus must be worn", std: "A very short exposure could cause death or major lasting injury." },
+      { n: 3, board: "Extremely hazardous", guide: "Full protective suit and breathing apparatus should be worn", std: "A short exposure could cause serious temporary or lasting injury." },
+      { n: 2, board: "Hazardous", guide: "Breathing apparatus with full face mask should be worn", std: "Intense or continued exposure could cause temporary incapacitation or possible lasting injury." },
+      { n: 1, board: "Slightly hazardous", guide: "Breathing apparatus may be worn", std: "Can cause irritation or minor injury." },
+      { n: 0, board: "Normal material", guide: "No precautions necessary", std: "No hazard beyond that of ordinary combustible material." }
+    ]
+  },
+  fire: {
+    title: "Fire (flammability)", colour: "Red", sub: "How easily it burns — the board rates this by flash point",
+    rows: [
+      { n: 4, board: "Flash point below 73°F (about 23°C)", guide: "Very flammable", std: "Flammable gases and very volatile liquids: flash point below 73°F and boiling point below 100°F (about 38°C)." },
+      { n: 3, board: "Flash point below 100°F (about 38°C)", guide: "Ignites under normal temperature conditions", std: "Can be ignited under almost all ambient temperatures: flash point from 73°F to 100°F, or below 73°F with a boiling point at or above 100°F." },
+      { n: 2, board: "Flash point below 200°F (about 93°C)", guide: "Ignites with moderate heating", std: "Must be moderately heated before it will ignite: flash point from 100°F to 200°F (about 38°C to 93°C)." },
+      { n: 1, board: "Flash point above 200°F (about 93°C)", guide: "Ignites when preheated", std: "Needs considerable preheating before it will burn: flash point above 200°F." },
+      { n: 0, board: "Will not burn", guide: "Will not ignite", std: "Will not burn under normal conditions." }
+    ]
+  },
+  reactivity: {
+    title: "Reactivity (instability)", colour: "Yellow", sub: "How easily it releases energy — decomposes, reacts or explodes",
+    rows: [
+      { n: 4, board: "May detonate", guide: "May detonate under normal conditions", std: "Readily capable of detonation or explosive decomposition at normal temperature and pressure." },
+      { n: 3, board: "May detonate with heat or shock", guide: "May detonate with shock or heat", std: "Capable of detonation, but needs a strong initiating source or heating under confinement, or reacts explosively with water." },
+      { n: 2, board: "Violent chemical change", guide: "Violent chemical change but does not detonate", std: "Undergoes violent chemical change at elevated temperature and pressure, or reacts violently with water." },
+      { n: 1, board: "Not stable if heated", guide: "Not stable if heated — use precautions", std: "Normally stable, but can become unstable at elevated temperatures and pressures." },
+      { n: 0, board: "Stable", guide: "Normally stable", std: "Stable even under fire conditions, and doesn't react with water." }
+    ]
+  },
+  special: [
+    { symbol: "OXY", meaning: "Oxidizer — can greatly increase the rate of burning.", status: "NFPA 704's own symbol is OX; the board writes OXY." },
+    { symbol: "W with a bar through it (\"Use NO WATER\")", meaning: "Reacts with water in an unusual or dangerous way — don't apply water.", status: "Official NFPA 704 symbol." },
+    { symbol: "ACID", meaning: "Acid.", status: "Common on wall charts, but not an official NFPA 704 symbol." },
+    { symbol: "ALK", meaning: "Alkali (base).", status: "Common on wall charts, but not an official NFPA 704 symbol." },
+    { symbol: "COR", meaning: "Corrosive.", status: "Common on wall charts, but not an official NFPA 704 symbol." },
+    { symbol: "Radiation trefoil", meaning: "Radiation hazard.", status: "Shown on the board and on many charts, but not one of NFPA 704's three approved symbols." },
+    { symbol: "SA (not on the board)", meaning: "Simple asphyxiant gas — such as nitrogen, argon or helium.", status: "Official NFPA 704 symbol. Relevant to nitrogen purging — see the Nitrogen / Inert Gas Purging & Blanketing task." }
+  ],
+  atWork: [
+    "A 3 or a 4 in any colour is a stop-and-read signal: read the SDS before you work, and tell the permit issuer if it affects the job.",
+    "The diamond rates the material, not your task. It doesn't say how you could be exposed (breathing, skin, eyes) or what PPE to wear — that comes from the SDS (Section 8) and your site's rules.",
+    "Mixtures, heated or pressurised product and decomposition products can be worse than the rating suggests.",
+    "A missing, faded or wrong sign is not proof of no hazard. If the contents of a tank or store aren't marked, treat them as unknown and ask.",
+    "NFPA 704 gives responders and workers a quick overview of how bad a material is in a fire or emergency. The supplier's GHS label and SDS tell you how to handle it — the pictograms and SDS guide are just below.",
+    "Colour bars that look similar are used under other systems (HMIS, for example, which has its own scale and a PPE section). Check which system a label uses before you read the numbers."
+  ]
+};
