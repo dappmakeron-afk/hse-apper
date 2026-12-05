@@ -87,6 +87,10 @@
           <input type="text" id="fieldPermit" placeholder="Permit or work order number (optional)" />
         </label>
         <label class="field">
+          <span>Assessment review due</span>
+          <input type="date" id="fieldReview" />
+        </label>
+        <label class="field">
           <span>Date</span>
           <input type="date" id="fieldDate" />
         </label>
@@ -208,6 +212,25 @@
         <textarea id="incEnvDetails" rows="2" placeholder="Release details, if yes — see the Environmental (EMA) reference for notification duties" style="display:none"></textarea>
       </div>
 
+      <div class="ref-card" id="agencyNotifyCard">
+        <p class="ref-card-title">Report to the OSH Agency?</p>
+        <div id="agencyNotifyGuide"></div>
+        <label class="field" style="margin-top:10px;">
+          <span>OSH Agency notification status</span>
+          <select id="incAgency">
+            <option value="">Not assessed yet</option>
+            <option value="not-reportable">Assessed — not reportable</option>
+            <option value="immediate-48h">Death, critical injury or dangerous occurrence — immediate notice, written within 48 hours</option>
+            <option value="4-day">Injury (can't do usual work or needs medical attention) — written notice within 4 days</option>
+            <option value="disease">Occupational disease — written notice within 4 days</option>
+          </select>
+        </label>
+        <label class="field" style="margin-top:8px;">
+          <span>Notified when, how, and to whom (optional)</span>
+          <input type="text" id="incAgencyRef" placeholder="e.g. phoned hotline 14:20" />
+        </label>
+      </div>
+
       <div class="ref-card">
         <p class="ref-card-title">Witness / Crew Sign-Off</p>
         <p class="ref-card-desc">Anyone present or who witnessed the event can sign below to confirm this account.</p>
@@ -242,6 +265,7 @@
         <button class="tab" data-reftab="emergency">Emergency Response</button>
         <button class="tab" data-reftab="lifting">Lifting Colour Code</button>
         <button class="tab" data-reftab="terms">HSSE Terms</button>
+        <button class="tab" data-reftab="agency">Agency Forms</button>
       </div>
 
       <div class="tabpanel active" id="refpanel-ppe"></div>
@@ -256,6 +280,7 @@
       <div class="tabpanel" id="refpanel-emergency"></div>
       <div class="tabpanel" id="refpanel-lifting"></div>
       <div class="tabpanel" id="refpanel-terms"></div>
+      <div class="tabpanel" id="refpanel-agency"></div>
     </section>
 
   </main>

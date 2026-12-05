@@ -244,6 +244,7 @@ function openTask(id) {
   document.getElementById("fieldSite").value = "";
   document.getElementById("fieldSupervisor").value = "";
   if (document.getElementById("fieldPermit")) document.getElementById("fieldPermit").value = "";
+  if (document.getElementById("fieldReview")) document.getElementById("fieldReview").value = "";
   document.getElementById("fieldDate").value = new Date().toISOString().slice(0, 10);
   document.getElementById("saveHint").textContent = "";
 
@@ -455,6 +456,7 @@ document.getElementById("exportPdfBtn").addEventListener("click", () => {
   const site = document.getElementById("fieldSite").value.trim() || "—";
   const supervisor = document.getElementById("fieldSupervisor").value.trim() || "—";
   const permitNo = (document.getElementById("fieldPermit") ? document.getElementById("fieldPermit").value.trim() : "") || "—";
+  const reviewDue = (document.getElementById("fieldReview") ? document.getElementById("fieldReview").value : "") || "—";
   const date = document.getElementById("fieldDate").value || new Date().toISOString().slice(0, 10);
   const generated = new Date().toLocaleString();
 
@@ -465,6 +467,7 @@ document.getElementById("exportPdfBtn").addEventListener("click", () => {
       <span>Site: <b>${site}</b></span>
       <span>Supervisor: <b>${supervisor}</b></span>
       <span>Permit / WO: <b>${permitNo}</b></span>
+      <span>Review due: <b>${reviewDue}</b></span>
       <span>Date: <b>${date}</b></span>
       <span>Generated: <b>${generated}</b></span>
     </div>
@@ -643,6 +646,7 @@ function renderChemicalsReference() {
     ).join("") +
     renderNfpaCard() +
     renderSdsAndPictograms() +
+    renderAgencyChemicalGuidance() +
     `<p class="ref-footnote">Always defer to the specific product's Safety Data Sheet for exact figures, first-aid measures, and handling requirements — this is a quick-recognition reference, not a replacement for it.</p>`;
 }
 
@@ -789,6 +793,81 @@ function renderTermsList(query) {
     : `<p class="empty-state">No term matches "${q.replace(/</g, "&lt;")}". Try a shorter word, or the abbreviation.</p>`;
 }
 
+const AGENCY_STATUS_LABELS = {
+  "not-reportable": "not reportable",
+  "immediate-48h": "immediate + 48 h notice",
+  "4-day": "4-day notice",
+  "disease": "disease notice"
+};
+
+function renderAgencyNotifyGuide() {
+  const el = document.getElementById("agencyNotifyGuide");
+  if (!el || typeof AGENCY === "undefined") return;
+  el.innerHTML =
+    `<ul class="cswp-consider">${AGENCY.reporting.map((r) => `<li><b>${r.what}</b> (${r.rule}) — ${r.when}</li>`).join("")}</ul>` +
+    `<p class="cswp-foot">Hotline ${AGENCY.contacts.hotline}. After a death or critical injury, leave the scene as it is (s.47). The details the Agency asks for are listed on the Agency Forms tab in Reference.</p>`;
+}
+
+function renderAgencyChemicalGuidance() {
+  if (typeof AGENCY === "undefined") return "";
+  return (
+    `<p class="section-label" style="margin-top:26px;">The OSH Agency's guidance on chemicals</p>` +
+    AGENCY.chemicals
+      .map(
+        (c) =>
+          `<div class="ref-card"><p class="ref-card-title">${c.title}</p><ul class="cswp-consider">${c.items
+            .map((t) => `<li>${t}</li>`)
+            .join("")}</ul></div>`
+      )
+      .join("")
+  );
+}
+
+function renderAgencyReference() {
+  const panel = document.getElementById("refpanel-agency");
+  if (!panel || typeof AGENCY === "undefined") return;
+  const li = (arr) => `<ul class="cswp-consider">${arr.map((t) => `<li>${t}</li>`).join("")}</ul>`;
+  const card = (title, badge, body) =>
+    `<div class="ref-card"><div class="ref-card-top"><p class="ref-card-title">${title}</p>${
+      badge ? `<span class="act-badge">${badge}</span>` : ""
+    }</div>${body}</div>`;
+  const label = (t, first) => `<p class="section-label" style="margin-top:${first ? 0 : 24}px;">${t}</p>`;
+  const c = AGENCY.contacts;
+
+  panel.innerHTML =
+    `<p class="cswp-legend">Summaries from the OSH Agency's forms and brochures page (osha.gov.tt). The Agency's own forms and the current Act are the authority — where an item says it was not read, open it on the Agency's site.</p>` +
+    label("Reporting to the OSH Agency — what, who and when", true) +
+    AGENCY.reporting
+      .map((r) => card(r.what, r.rule, `<p class="ref-card-desc"><b>Who:</b> ${r.who}</p><p class="ref-card-desc"><b>When:</b> ${r.when}</p>`))
+      .join("") +
+    card("Critical injury — the definition", "s.46", `<p class="ref-card-desc">An injury that:</p>${li(AGENCY.critical)}`) +
+    card(
+      "What the Agency's accident form asks for",
+      "Sections A–F",
+      AGENCY.gather.map((g) => `<p class="ref-card-title" style="margin-top:12px;">${g.h}</p>${li(g.items)}`).join("") +
+        `<p class="cswp-foot">Fieldwise's incident report holds most of Section B. Collect the rest as you go — it is much easier than reconstructing it afterwards.</p>`
+    ) +
+    card(
+      "Contacts for reporting",
+      "",
+      `<ul class="cswp-consider"><li><b>Hotline:</b> ${c.hotline}</li><li><b>Telephone:</b> ${c.tel}</li><li><b>Fax:</b> ${c.fax}</li><li><b>Email:</b> ${c.email}</li><li><b>Address:</b> ${c.address}</li></ul><p class="cswp-foot">${c.note}</p>`
+    ) +
+    label("The Agency's five-step risk assessment — and where Fieldwise fits") +
+    AGENCY.five_steps
+      .map((s) => card(s.step, "", `<p class="ref-card-desc">${s.text}</p><p class="ref-card-when"><b>In Fieldwise:</b> ${s.fieldwise}</p>`))
+      .join("") +
+    label("Forms on the Agency's page") +
+    AGENCY.forms
+      .map((f) =>
+        card(f.name, f.ref, `<p class="ref-card-desc">${f.text}</p><p class="term-src">${f.read ? "Read for this summary." : "Not read — open it on the Agency's site."}</p>`)
+      )
+      .join("") +
+    label("Brochures — and where they landed in Fieldwise") +
+    AGENCY.brochures
+      .map((b) => card(b.name, "", `<p class="ref-card-desc">${b.where}</p><p class="term-src">${b.read ? "Read for Fieldwise." : "Not read."}</p>`))
+      .join("");
+}
+
 function renderTermsReference() {
   const panel = document.getElementById("refpanel-terms");
   if (!panel || typeof GLOSSARY === "undefined") return;
@@ -925,6 +1004,7 @@ document.getElementById("saveRecordBtn").addEventListener("click", () => {
     site: document.getElementById("fieldSite").value.trim(),
     supervisor: document.getElementById("fieldSupervisor").value.trim(),
     permitNo: document.getElementById("fieldPermit") ? document.getElementById("fieldPermit").value.trim() : "",
+    reviewDue: document.getElementById("fieldReview") ? document.getElementById("fieldReview").value : "",
     date: document.getElementById("fieldDate").value || new Date().toISOString().slice(0, 10),
     savedAt: new Date().toISOString(),
     toolboxChecked: Object.values(state.checks.toolbox).filter(Boolean).length,
@@ -996,7 +1076,7 @@ function renderRecordsList() {
         <span class="record-card-date">${r.date}</span>
       </div>
       <div class="record-card-meta">
-        ${r.site ? r.site + " · " : ""}${r.supervisor ? r.supervisor + " · " : ""}${r.permitNo ? "Permit/WO " + r.permitNo + " · " : ""}
+        ${r.site ? r.site + " · " : ""}${r.supervisor ? r.supervisor + " · " : ""}${r.permitNo ? "Permit/WO " + r.permitNo + " · " : ""}${r.reviewDue ? (r.reviewDue < new Date().toISOString().slice(0, 10) ? "Review OVERDUE (" + r.reviewDue + ") · " : "Review due " + r.reviewDue + " · ") : ""}
         ${r.hazardCount} hazards · Toolbox ${r.toolboxChecked}/${r.toolboxTotal} · PPE ${r.ppeChecked}/${r.ppeTotal}${
         r.crewSigned && r.crewSigned.length ? ` · ${r.crewSigned.length} crew signed` : ""
       }
@@ -1064,6 +1144,8 @@ function resetIncidentForm() {
   document.getElementById("incInjuryDetails").style.display = "none";
   document.getElementById("incEnvDetails").value = "";
   document.getElementById("incEnvDetails").style.display = "none";
+  if (document.getElementById("incAgency")) document.getElementById("incAgency").value = "";
+  if (document.getElementById("incAgencyRef")) document.getElementById("incAgencyRef").value = "";
 
   document.querySelectorAll("#incInjuryToggle .yn-btn").forEach((b) => b.classList.toggle("active", b.dataset.yn === "no"));
   document.querySelectorAll("#incEnvToggle .yn-btn").forEach((b) => b.classList.toggle("active", b.dataset.yn === "no"));
@@ -1093,6 +1175,8 @@ function loadIncidentIntoForm(rec) {
   document.getElementById("incInjuryDetails").style.display = rec.injury ? "block" : "none";
   document.getElementById("incEnvDetails").value = rec.envDetails || "";
   document.getElementById("incEnvDetails").style.display = rec.envRelease ? "block" : "none";
+  if (document.getElementById("incAgency")) document.getElementById("incAgency").value = rec.agency || "";
+  if (document.getElementById("incAgencyRef")) document.getElementById("incAgencyRef").value = rec.agencyRef || "";
 
   document.querySelectorAll("#incInjuryToggle .yn-btn").forEach((b) =>
     b.classList.toggle("active", b.dataset.yn === (rec.injury ? "yes" : "no"))
@@ -1135,6 +1219,7 @@ function wireYesNoToggle(toggleId, detailsId, stateKey) {
 }
 wireYesNoToggle("incInjuryToggle", "incInjuryDetails", "incidentInjury");
 wireYesNoToggle("incEnvToggle", "incEnvDetails", "incidentEnv");
+renderAgencyNotifyGuide();
 
 // ---------- SAVE INCIDENT ----------
 document.getElementById("saveIncidentBtn").addEventListener("click", () => {
@@ -1152,6 +1237,8 @@ document.getElementById("saveIncidentBtn").addEventListener("click", () => {
     injuryDetails: document.getElementById("incInjuryDetails").value.trim(),
     envRelease: state.incidentEnv,
     envDetails: document.getElementById("incEnvDetails").value.trim(),
+    agency: document.getElementById("incAgency") ? document.getElementById("incAgency").value : "",
+    agencyRef: document.getElementById("incAgencyRef") ? document.getElementById("incAgencyRef").value.trim() : "",
     signoffs: state.incidentSignoffs.filter((s) => s.sig),
     savedAt: new Date().toISOString(),
   };
@@ -1182,6 +1269,9 @@ document.getElementById("exportIncidentPdfBtn").addEventListener("click", () => 
   const injuryDetails = document.getElementById("incInjuryDetails").value.trim();
   const envRelease = document.getElementById("incEnvToggle").querySelector(".yn-btn.active").dataset.yn === "yes";
   const envDetails = document.getElementById("incEnvDetails").value.trim();
+  const agencySel = document.getElementById("incAgency");
+  const agencyLabel = agencySel && agencySel.value ? agencySel.options[agencySel.selectedIndex].text : "";
+  const agencyRef = document.getElementById("incAgencyRef") ? document.getElementById("incAgencyRef").value.trim() : "";
   const generated = new Date().toLocaleString();
 
   const signedRows = state.incidentSignoffs
@@ -1219,6 +1309,7 @@ document.getElementById("exportIncidentPdfBtn").addEventListener("click", () => 
       <p class="ph-section-title">Environmental release</p>
       <p>${envRelease ? "Yes — " + (envDetails || "no further details recorded") : "No"}</p>
     </div>
+    ${agencyLabel ? `<div class="ph-section"><p class="ph-section-title">OSH Agency notification</p><p>${agencyLabel}${agencyRef ? " — " + agencyRef : ""}</p></div>` : ""}
     ${signedRows ? `<div class="ph-section"><p class="ph-section-title">Witness / Crew Sign-Off</p>${signedRows}</div>` : ""}`;
 
   window.print();
@@ -1277,7 +1368,7 @@ function renderIncidentsList() {
       <div class="record-card-meta">
         ${r.site ? r.site + " · " : ""}${r.reportedBy ? "Reported by " + r.reportedBy + " · " : ""}${
         r.injury ? "Injury reported · " : ""
-      }${r.envRelease ? "Environmental release · " : ""}${r.signoffs && r.signoffs.length ? r.signoffs.length + " signed" : ""}
+      }${r.envRelease ? "Environmental release · " : ""}${r.agency ? "OSH Agency: " + (AGENCY_STATUS_LABELS[r.agency] || r.agency) + " · " : ""}${r.signoffs && r.signoffs.length ? r.signoffs.length + " signed" : ""}
       </div>
       <div class="record-card-meta">${excerpt}</div>
       <div class="record-card-actions">
@@ -1471,6 +1562,7 @@ function renderReferenceIfNeeded() {
   renderEmergencyReference();
   renderLiftingReference();
   renderTermsReference();
+  renderAgencyReference();
   referenceRendered = true;
 }
 

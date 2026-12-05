@@ -1082,3 +1082,20 @@ button { font-family: inherit; }
   .nfpa-sub, .nfpa-status, .nfpa-cap, .nfpa-scale-sub { color: #444 !important; }
   .nfpa-scale { border-color: #999; }
 }
+
+
+/* ---------- OSH Agency additions ---------- */
+.field select {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  color: var(--text);
+  border-radius: 7px;
+  padding: 10px 11px;
+  font-size: 14px;
+  font-family: var(--font-body);
+  width: 100%;
+}
+.field select:focus { border-color: var(--amber); }
+
+#agencyNotifyCard .field input,
+#agencyNotifyCard .field select { width: 100%; box-sizing: border-box; }

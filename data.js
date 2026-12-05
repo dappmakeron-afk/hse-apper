@@ -81,6 +81,7 @@ const TASK_LIBRARY = [
         severity: "Fatal",
         controls: [
           "Test atmosphere before entry: oxygen, flammability, toxicity — in that order",
+          "Under the T&T OSH Act, a hazardous gas, vapour, dust or fume, or oxygen below 18% or above 23%, means another worker with rescue equipment must be stationed outside, the space purged and ventilated, and breathing apparatus used if it can't be made safe — treat any reading outside that range as a stop. Your site procedure, and the 19.5% figure used in the PPE guide, may be stricter",
           "Continuous or periodic re-testing while occupied, per permit conditions",
           "Forced-air ventilation running before and during entry where required"
         ],
@@ -142,7 +143,9 @@ const TASK_LIBRARY = [
         severity: "Fatal",
         controls: [
           "Guardrails, covers, or edge protection at any opening or unprotected edge",
-          "Where guardrails aren't feasible, 100% tie-off with fall-arrest harness to an engineered anchor point"
+          "Where guardrails aren't feasible, 100% tie-off with fall-arrest harness to an engineered anchor point",
+          "Use safety nets where practicable, and secure tools and materials so they can't fall",
+          "Don't work at height in weather that threatens safety, and take extra care near roof edges"
         ],
         why: "SST 8-Hour Fall Prevention — hierarchy is eliminate the fall hazard first (guardrails/covers), fall arrest is the last line, not the first."
       },
@@ -312,6 +315,19 @@ const TASK_LIBRARY = [
           "Only trained/competent riggers give signals; one signaller at a time"
         ],
         why: "Confusion between multiple signallers is a common precursor to struck-by incidents."
+      },
+      {
+        hazard: "Manual handling — heavy, awkward or repetitive loads",
+        likelihood: "Likely",
+        severity: "Moderate",
+        controls: [
+          "Use mechanical means where reasonably practicable, and choose suitable, well-maintained lifting equipment",
+          "Where you can, change to lighter materials or smaller bags and loads",
+          "Reduce or avoid repetitive handling — laying heavy blocks is a typical example",
+          "Avoid awkward postures and movements; use team lifts for loads one person shouldn't carry",
+          "Plan the route and the landing before you lift, and keep it clear"
+        ],
+        why: "The Agency's High Five leaflet lists manual handling as one of the five main ways to reduce risk on construction sites, noting that injuries come from heavy or awkward materials and are made worse by repetitive jobs."
       }
     ],
     toolboxTalk: [
@@ -339,7 +355,10 @@ const TASK_LIBRARY = [
         controls: [
           "Slope, bench, or shore excavations 1.5 m (5 ft) deep or more — below that, a competent person judges whether a protective system is still needed based on soil and site conditions",
           "Keep spoil piles at least 0.6 m back from the edge",
-          "Daily competent-person inspection, and after rain or ground disturbance"
+          "Daily competent-person inspection, and after rain or ground disturbance",
+          "Where practicable, bench or cut the sides back in steps to prevent a cave-in",
+          "Use barricades or stop blocks to keep vehicles and mobile equipment from going over the edge",
+          "Check for buried utilities — electrical, water, gas and others — before any digging starts"
         ],
         why: "Soil can look stable and still fail suddenly — sloping/shoring removes reliance on judgement alone. Depth threshold follows the widely-used OSHA 29 CFR 1926 Subpart P benchmark for when a protective system becomes mandatory rather than discretionary."
       },
@@ -448,6 +467,19 @@ const TASK_LIBRARY = [
           "Hard hats on and fastened — they protect the scalp but not the neck, and they don't make a head knocker acceptable. Check the area in poor light and at night, when people are least likely to see it"
         ],
         why: "Head and neck impacts from overhead obstructions are a common cause of concussion, and ducking or flinching on an elevated platform adds a fall risk. 'Head knocker' is the common name on scaffolds, and US Navy Safety Command guidance uses the same terms for overhead and low obstructions. The controls follow the hierarchy of controls in OSHA 3885: remove or engineer the hazard first, warn second, PPE last."
+      },
+      {
+        hazard: "Mobile (castor) scaffolds tipping or moving, and scaffolds near power lines",
+        likelihood: "Possible",
+        severity: "Fatal",
+        controls: [
+          "On a mobile scaffold the height must be no more than four times the base dimension, and the castors must be locked whenever anyone is working on it",
+          "Never move a mobile scaffold while people or materials are on the platform",
+          "Keep every scaffold at least 10 ft (about 3 m) from electric power lines at all times",
+          "Don't use damaged or incompatible components; the scaffold must be able to carry the weight of the people and materials on it, and must be certified as ready for use before anyone climbs it",
+          "Inspect and maintain scaffolds periodically, and use fall arrest equipment where it is needed"
+        ],
+        why: "These come from the Agency's High Five leaflet (April 2014), which also stresses that a scaffold is a 'place of work' under the OSH Act Ch. 88:08 and that the people who erect it must be competent."
       }
     ],
     toolboxTalk: [
@@ -496,13 +528,26 @@ const TASK_LIBRARY = [
           "Confirm secondary containment for liquid storage"
         ],
         why: "Storage audits catch a large share of findings before they become incidents, not after."
+      },
+      {
+        hazard: "Welfare facilities missing or poorly kept — toilets, drinking water, changing and lunch rooms",
+        likelihood: "Possible",
+        severity: "Moderate",
+        controls: [
+          "Everyone on the job has access to clean toilet facilities, wholesome drinking water, changing rooms and lunch rooms",
+          "A job is not finished until the area has been cleaned — responsibility includes removing all unnecessary materials",
+          "Check welfare at the start of a job and again when the crew or site layout changes",
+          "Eat, drink and smoke only in the lunch room or designated areas — never in work areas where chemicals or dust are present"
+        ],
+        why: "The Agency's High Five leaflet puts housekeeping and welfare first: tidy workplaces reduce slips, trips and falls, and the leaflet lists the four welfare provisions every worker should have access to."
       }
     ],
     toolboxTalk: [
       "Remind the team: report hazards immediately, don't wait for the next inspection",
       "Confirm everyone knows the muster point and alarm signals",
       "Spot-check PPE compliance across the area",
-      "Confirm housekeeping standards for material laydown areas"
+      "Confirm housekeeping standards for material laydown areas",
+      "A job isn't finished until the area is cleaned and all unneeded material is removed — and everyone can reach clean toilets, drinking water and a lunch room"
     ],
     ppe: ["Hard hat", "Safety boots", "High-visibility clothing", "Safety glasses",
       "Hearing protection in noisy areas",
@@ -1120,7 +1165,7 @@ const TASK_LIBRARY = [
           "Coordinate scheduling so incompatible work doesn't overlap (for example hot work below overhead work)",
           "Share non-routine and emergency hazards and procedures up front, and again whenever conditions change"
         ],
-        why: "OSHA 3885 describes host-employer and contractor coordination as its own core element. In T&T, s.7 of the OSH Act requires an employer to protect non-employees who may be affected by the undertaking."
+        why: "OSHA 3885 describes host-employer and contractor coordination as its own core element. In T&T, s.7 of the OSH Act requires an employer to protect non-employees who may be affected by the undertaking. The Agency's employer guide also lists co-operating on safety and health with other employers who share the same workplace as a duty."
       }
     ],
     toolboxTalk: [
@@ -1418,7 +1463,7 @@ const TASK_LIBRARY = [
           "Look before you reach: wasp and hornet nests, bats, rats and snakes are common in roof voids — check with a torch before putting hands in any gap; treat droppings as a breathing hazard (no dry sweeping)",
           "If you find a nest, stop and get pest control; anyone with a known severe sting allergy stays out of the void and carries their own medication; know the nearest first aider"
         ],
-        why: "OSHA 3755 sets out water, rest and shade, acclimatisation, and heat stroke as a medical emergency; OSHA 3885 lists mould and animal materials among biological hazards to identify. A closed void adds radiant heat and poor airflow on top of Trinidad's ambient heat, and roof voids are routine habitat for wasps, bats and rodents."
+        why: "OSHA 3755 sets out water, rest and shade, acclimatisation, and heat stroke as a medical emergency; OSHA 3885 lists mould and animal materials among biological hazards to identify. A closed void adds radiant heat and poor airflow on top of Trinidad's ambient heat, and roof voids are routine habitat for wasps, bats and rodents. Under Schedule 1 of the T&T OSH Act, diseases caused by extreme temperatures (the Agency's example is sunstroke) are occupational diseases that the employer must report within four days of being told."
       },
       {
         hazard: "Grid, hangers and fittings collapsing as a section is released",
@@ -1563,7 +1608,7 @@ const TASK_LIBRARY = [
           "Look before you reach: wasp and hornet nests, bats, rats and snakes are common in roof voids — check with a torch before putting hands in any gap; treat droppings as a breathing hazard (no dry sweeping)",
           "If you find a nest, stop and get pest control; anyone with a known severe sting allergy stays out of the void and carries their own medication; know the nearest first aider"
         ],
-        why: "OSHA 3755 sets out water, rest and shade, acclimatisation, and heat stroke as a medical emergency; OSHA 3885 lists mould and animal materials among biological hazards to identify. A closed void adds radiant heat and poor airflow on top of Trinidad's ambient heat, and roof voids are routine habitat for wasps, bats and rodents."
+        why: "OSHA 3755 sets out water, rest and shade, acclimatisation, and heat stroke as a medical emergency; OSHA 3885 lists mould and animal materials among biological hazards to identify. A closed void adds radiant heat and poor airflow on top of Trinidad's ambient heat, and roof voids are routine habitat for wasps, bats and rodents. Under Schedule 1 of the T&T OSH Act, diseases caused by extreme temperatures (the Agency's example is sunstroke) are occupational diseases that the employer must report within four days of being told."
       },
       {
         hazard: "Heavy boards dropped or mis-fixed while being lifted overhead",
@@ -1709,7 +1754,7 @@ const TASK_LIBRARY = [
           "Look before you reach: wasp and hornet nests, bats, rats and snakes are common in roof voids — check with a torch before putting hands in any gap; treat droppings as a breathing hazard (no dry sweeping)",
           "If you find a nest, stop and get pest control; anyone with a known severe sting allergy stays out of the void and carries their own medication; know the nearest first aider"
         ],
-        why: "OSHA 3755 sets out water, rest and shade, acclimatisation, and heat stroke as a medical emergency; OSHA 3885 lists mould and animal materials among biological hazards to identify. A closed void adds radiant heat and poor airflow on top of Trinidad's ambient heat, and roof voids are routine habitat for wasps, bats and rodents."
+        why: "OSHA 3755 sets out water, rest and shade, acclimatisation, and heat stroke as a medical emergency; OSHA 3885 lists mould and animal materials among biological hazards to identify. A closed void adds radiant heat and poor airflow on top of Trinidad's ambient heat, and roof voids are routine habitat for wasps, bats and rodents. Under Schedule 1 of the T&T OSH Act, diseases caused by extreme temperatures (the Agency's example is sunstroke) are occupational diseases that the employer must report within four days of being told."
       },
       {
         hazard: "Rotten, termite-damaged or weakened timber and old fixings",
@@ -1816,6 +1861,7 @@ const TASK_LIBRARY = [
           "Check SDS Sections 7 and 10 for incompatibilities before storing or mixing — acids with bases, oxidisers with flammables or organics, and so on",
           "Never mix chemicals to test them or to clean something, and never return unused product to its original container",
           "Label every secondary container with the name and hazard — no unlabelled bottles or buckets",
+          "Never put chemicals in drink bottles or other food or drink containers, never reuse empty chemical containers for anything else, and don't store or carry chemicals with food",
           "Keep a spill kit that suits the chemical, and store incompatible products apart with their own containment"
         ],
         why: "SDS Sections 7 and 10 list incompatible materials, and the Chemicals tab shows the incompatibles for each chemical covered."
@@ -2632,7 +2678,7 @@ const OSH_ACT_REFERENCE = [
   {
     section: "Section 8",
     title: "Occupier's General Duty",
-    text: "The occupier of an industrial establishment must ensure compliance with the Safety, Fire, Health and Welfare provisions of the Act. Occupiers with 25 or more employees must prepare a written safety and health policy and a written emergency plan, based on the annual risk assessment, and bring both to employees' attention."
+    text: "The occupier of an industrial establishment must ensure compliance with the Safety, Fire, Health and Welfare provisions of the Act. An occupier with 25 or more persons employed must, in consultation with worker representatives, prepare or revise (a) a written safety and health policy and (b) a written emergency plan based on the s.13A risk assessment (s.8(2)). The plan must include suitable and rapid means of getting first aid help and transport to hospital, and measures to control a major fire, react to serious damage, evacuate and notify rescue personnel. The occupier must submit the policy and plan, and any revision, to the Chief Inspector and bring them to the notice of everyone employed there, and must do this within three months of employing the 25th person. The occupier must also make sure, as far as reasonably possible, that no unsafe structure exists, and the Chief Inspector may direct the occupier to appoint a safety practitioner at the occupier's own expense. (Source: the Agency's Emergency Response Planning Guidelines, quoting s.8(2).)"
   },
   {
     section: "Section 10(1)",
@@ -2642,12 +2688,12 @@ const OSH_ACT_REFERENCE = [
   {
     section: "Section 13A",
     title: "Annual Risk Assessment",
-    text: "Every employer must make a suitable and sufficient annual assessment of the risks to employees' safety and health, and to others who may be affected by the undertaking. The assessment must be reviewed if there's reason to suspect it's no longer valid or if circumstances change significantly. Employers with 25+ employees must keep a record of the findings."
+    text: "Every employer must make a suitable and sufficient assessment, every year, of (a) the risks to the safety and health of employees at work and (b) the risks to people not in their employment arising from the environmental impact of the undertaking. Review it if there is reason to think it is no longer valid, or when circumstances change significantly (new machines, substances or procedures). Employers with 25 or more employees must record the significant findings; the Agency recommends smaller employers do the same. The assessment feeds the arrangements in the safety and health policy. The Agency's own five-step method is described on the Agency Forms & Brochures tab and lines up with the JHA tab in Fieldwise."
   },
   {
     section: "Sections 14–21 (Part III)",
     title: "Right to Refuse Unsafe Work",
-    text: "An employee may refuse to do particular work where they have sufficient reason to believe there is serious and imminent danger, that a machine, plant or device they must use is likely to endanger them or another employee, that the physical condition of the workplace is likely to endanger them, or that a contravention of the Act or Regulations is likely to endanger someone (s.15). They must immediately report the refusal to the employer and a safety and health committee representative; the committee investigates at once, with the employee, a union or employee-selected representative, and the employer's representative present (s.16). Where there is no committee, the report goes to the employer and the Chief Inspector. An inspector must investigate within 24 hours and give a written decision within 24 hours (s.18). While the investigation is pending the employee stays in a safe place and is paid the usual rate (ss.19–21). Limits: s.14 excludes the Defence Force, Police, Fire and Prison Services and workers in hospitals, clinics, laboratories and similar facilities where the danger is inherent in the job or refusal would endanger another person's life."
+    text: "An employee may refuse to do particular work where they have sufficient reason to believe there is serious and imminent danger, that a machine, plant or device they must use is likely to endanger them or another employee, that the physical condition of the workplace is likely to endanger them, or that a contravention of the Act or Regulations is likely to endanger someone (s.15). They must immediately report the refusal to the employer and a safety and health committee representative; the committee investigates at once, with the employee, a union or employee-selected representative, and the employer's representative present (s.16). Where there is no committee, the report goes to the employer and the Chief Inspector. An inspector must investigate within 24 hours and give a written decision within 24 hours (s.18). While the investigation is pending the employee stays in a safe place and is paid the usual rate (ss.19–21). Limits: s.14 excludes the Defence Force, Police, Fire and Prison Services and workers in hospitals, clinics, laboratories and similar facilities where the danger is inherent in the job or refusal would endanger another person's life. In practice, the Agency's guide for employees suggests first discussing a concern with your employer, supervisor or manager (and your safety and health committee or safety representative, if there is one). If you have pointed out imminent danger and it isn't resolved to your satisfaction, contact the Agency on 623-OSHA (6742)."
   },
   {
     section: "Section 20A",
@@ -2657,7 +2703,67 @@ const OSH_ACT_REFERENCE = [
   {
     section: "Sections 25E–25F",
     title: "Safety and Health Committees",
-    text: "Every employer must, in consultation with the employees' representatives, establish a safety and health committee at an industrial establishment with 25 or more employees, or at a smaller one if the Chief Inspector directs it (s.25E). The committee must keep the measures protecting safety and health under review; investigate any matter a committee member or employee considers unsafe or a health risk and that has been brought to the employer's attention; try to resolve it; and, if it cannot, ask the Chief Inspector to inspect the workplace (s.25F). The committee also has a role in work refusals under s.16. The Act itself does not set out committee membership, meeting frequency or minutes — confirm those against your site's own procedure and any prescribed requirements."
+    text: "Every employer must, in consultation with the employees' representatives, establish a safety and health committee at an industrial establishment with 25 or more employees, or at a smaller one if the Chief Inspector directs it (s.25E). The committee must keep the measures protecting safety and health under review; investigate any matter a committee member or employee considers unsafe or a health risk and that has been brought to the employer's attention; try to resolve it; and, if it cannot, ask the Chief Inspector to inspect the workplace (s.25F). The committee also has a role in work refusals under s.16. The Act sets up the committee and its functions. For membership, meetings and minutes, see the Agency's guidance in the next card, and confirm the details against your site's own procedure."
+  },
+  {
+    "section": "Sections 25E–25F (Agency guidance)",
+    "title": "Running a Safety and Health Committee",
+    "text": "This is the Agency's guidance, not the law itself. At least half the members should be employee representatives, elected by the employees at that workplace, and employee representatives should not be outnumbered by the employer's. Senior management should take part so that decisions can be acted on. Observers may attend but should not take part in decisions, and safety practitioners usually sit ex-officio in an advisory role. Large sites can have several committees with a coordinating committee, or subcommittees for specialised areas. The committee should deal with policy rather than day-to-day issues, which are best handled quickly by those directly responsible. Its functions include consultation and co-operation on safety measures, reviewing rules and procedures, recommending programmes (hazard reduction, inspection frequency, notification of accidents and dangerous occurrences, evacuation and fire procedures, training needs, monitoring and surveillance), considering workplace changes that could affect safety, and dealing with matters referred by employee representatives, such as welfare or indoor air concerns, clarification of a refusal to work, and compliance with the Act. Agree beforehand who chairs (rotating between the employer and employee sides if wanted), the quorum, who prepares the agenda and takes and issues the minutes, and whether decisions are by consensus or vote; give minutes to each member and display them for employees. The Agency notes that most international legislation requires meetings at intervals not exceeding three months, and suggests also meeting after a serious accident. Review how the committee itself is working from time to time."
+  },
+  {
+    "section": "Sections 6(7)–6(8)",
+    "title": "Safety and Health Policy",
+    "text": "An employer of 25 or more employees must prepare or revise a written safety and health policy in consultation with employee representatives, submit it and any revision to the Chief Inspector, and make it known to all employees. The Chief Inspector may direct an employer with fewer than 25 employees to prepare one as well. The Agency's guidance: the policy sets out the organisation (who is responsible for what) and the arrangements (the systems and procedures for carrying the policy out), is built on the s.13A risk assessment, and is reviewed regularly (for example every year) and whenever operations or the organisation change. It is judged by what happens in the workplace, not by the wording of the statement, and it should not be a generic template — every business has its own hazards. Occupiers have a parallel duty under s.8(2)."
+  },
+  {
+    "section": "Section 6(9)",
+    "title": "Pregnant and Nursing Employees",
+    "text": "The employer must adapt working conditions so that a pregnant employee is not exposed to conditions dangerous to the health of the unborn child and, where appropriate, assign alternative work if it is available. For up to six months after the birth, alternative work must be provided if the employee's normal work poses a danger to her health or her child's. (Source: the Agency's employer guide and Duties of the Employer page.)"
+  },
+  {
+    "section": "Young persons (16–18)",
+    "title": "Register and Machinery",
+    "text": "The occupier must keep a register of young persons that records their names, dates of employment, particulars of the certificate of fitness and the nature of the work they do. Young persons must not operate dangerous machinery unless they have adequate training and supervision. (Source: the Agency's employer guide.)"
+  },
+  {
+    "section": "Section 37",
+    "title": "Medical Examination",
+    "text": "An employer may require an employee, or a person seeking employment, to undergo a medical examination to determine fitness for work. The employer pays for it."
+  },
+  {
+    "section": "Section 48",
+    "title": "Occupational Disease Notification",
+    "text": "A medical practitioner who finds that a person is suffering from an occupational disease must notify the Chief Medical Officer within 48 hours (s.48(1)), and the Chief Medical Officer notifies the Chief Inspector (s.48(2)). An employer who is told by or for an employee that the employee has a disease listed in Schedule 1 must give written notice to the Chief Inspector within four days (s.48(3)). The Chief Inspector arranges for a medical inspector to investigate within two weeks and to report within two weeks (s.48(4)), and then takes the action needed (s.48(5)). (Source: the Agency's Prevention of Occupational Diseases leaflet and employer guide.)"
+  },
+  {
+    "section": "Schedule 1",
+    "title": "Occupational Diseases — What the Schedule Covers",
+    "text": "A summary of the Agency's leaflet. Diseases caused by chemical agents (including beryllium, cadmium, manganese, mercury, lead and hexane), by physical agents (hearing impairment from noise, diseases from vibration, ionising, heat and ultraviolet radiation, and extreme temperatures — the Agency's example is sunstroke) and by biological agents; respiratory diseases; skin diseases; musculoskeletal disorders from rapid or repeated movement, forceful exertion, excessive mechanical force and awkward postures; occupational cancers (including chromium, vinyl chloride, coal tars, pitches and soot, and asbestos); and others. Examples in the leaflet's table: welding — bronchitis from nitrogen oxides and lung cancer from chromium; painting — solvent encephalopathy and lead poisoning; construction trades — asbestos lung disease. These are the diseases that trigger the s.48 notification and are the reason for health surveillance under s.25K."
+  },
+  {
+    "section": "Section 75",
+    "title": "Keeping Records",
+    "text": "Every register or record kept under the Act must be kept and made available for inspection for at least five years after the last entry (or for any other prescribed period), except a health record, which must be kept for at least twenty-five years."
+  },
+  {
+    "section": "Sections 60 & 63",
+    "title": "Notices: Occupying a Factory and Building Operations",
+    "text": "Form 14 (s.60): within one month of occupying or using premises as a factory, or of first using mechanical power in it, the occupier serves written notice on the Inspector and the Local Health Authority. Form 15 (s.63): a person undertaking building operations or works of engineering construction to which the legislation applies must serve written notice on the Inspector for the district within seven days of starting, unless the work is reasonably expected to take less than six weeks or notice has already been given for the same site. The forms still quote the Factories Ordinance 1946 and old fine amounts, so check the current Act for penalties. Whether a particular contract job needs a Form 15 is a question for your client or the Agency."
+  },
+  {
+    "section": "Occupier duties",
+    "title": "Working Environment — Cleanliness, Lighting, Ventilation, Welfare",
+    "text": "From the Agency's employer guide: keep the establishment clean; provide suitable and sufficient lighting where people work or pass; ensure adequate fresh-air ventilation where there is no functioning air-conditioning system; take steps to protect people from inhaling dust and fumes, with exhaust appliances as close to the point of origin as practicable; provide and maintain enough drinking water, washing facilities, sanitary conveniences, rest rooms, lunch rooms and accommodation for clothing; avoid overcrowding (11½ cubic metres per person in factories, s.35(2)); and keep fencing and safeguards sound and in position. The Agency's construction leaflet sets out the minimum welfare for construction workers: clean toilets, wholesome drinking water, changing rooms and lunch rooms."
+  },
+  {
+    "section": "The Agency",
+    "title": "The OSH Agency, Inspectors and Notices",
+    "text": "The Agency's functions are regulatory (inspections and audits), investigative (accidents and complaints), preventive, advisory and informational. An inspector may enter, inspect, photograph and examine any premises the Act applies to at any time; investigate work-related accidents; issue improvement and prohibition notices; and take samples of materials or air contaminants for analysis. Designers, manufacturers, importers and suppliers must ensure that technology, machinery, plant, equipment or material for use in an industrial establishment is safe and without risk when properly used. Employers must also co-operate on safety and health with other employers who share the same workplace. Safety and health offences are dealt with in the Industrial Court and summary offences in the Magistrate's Court."
+  },
+  {
+    "section": "Penalties",
+    "title": "Penalties — As Stated in the Agency's 2014 Guide",
+    "text": "For safety and health offences the Industrial Court can impose fines of up to $20,000 or, where there is a critical injury, an occupational disease or a death, $100,000 or an amount equal to three years' pay of that person, whichever is greater. For summary offences with no penalty expressly provided, the Magistrate's Court can impose a fine of $20,000 and imprisonment for one year, and $10,000 for each day an offence continues after conviction. These are the figures printed in the 2014 employer guide — check the current Act before quoting them."
   },
   {
     section: "Section 7",
@@ -2667,7 +2773,7 @@ const OSH_ACT_REFERENCE = [
   {
     section: "Section 6(3)–(6A)",
     title: "Hazardous Chemicals — Labels and Safety Data Sheets",
-    text: "Employers must ensure hazardous chemicals are labelled in a way employees can easily understand, hold an unexpired safety data sheet for each one, make labels and SDSs available in English (and other prescribed languages), mark the contents when chemicals are transferred to other containers, and give information on disposal of residues and empty containers. A hazardous chemical may not be used, handled or stored unless the identification, SDS and worker instruction and training requirements are met. The inventory and SDSs must be open to employees' examination and given to the safety committee representative (or an employee-selected representative). Nobody may remove or deface a hazardous chemical's identification."
+    text: "Employers must ensure hazardous chemicals are labelled in a way employees can easily understand, hold an unexpired safety data sheet for each one, make labels and SDSs available in English (and other prescribed languages), mark the contents when chemicals are transferred to other containers, and give information on disposal of residues and empty containers. A hazardous chemical may not be used, handled or stored unless the identification, SDS and worker instruction and training requirements are met. The inventory and SDSs must be open to employees' examination and given to the safety committee representative (or an employee-selected representative). Nobody may remove or deface a hazardous chemical's identification. If a label or safety data sheet cannot be obtained, the employer must advise the Chief Inspector in writing. The Agency also expects an annual risk assessment for hazardous chemicals, health surveillance where it shows a need, prompt investigation of employee health complaints, and reporting of occupational diseases under s.48 (Agency leaflet: Safety and Health in the Use of Hazardous Chemicals at Work)."
   },
   {
     section: "Section 25K",
@@ -2692,7 +2798,7 @@ const OSH_ACT_REFERENCE = [
   {
     section: "Sections 25A–25D",
     title: "Machine Guarding",
-    text: "Every prime mover, transmission machinery, and dangerous part of any machine must be securely fenced or guarded, unless its position or construction makes it inherently as safe as if it were fenced."
+    text: "Every prime mover, piece of transmission machinery and dangerous part of any machine must be securely fenced or guarded, unless its position or construction makes it as safe as if it were fenced. Fencing and safeguards must be of sound construction, constantly maintained and kept in position while the parts they protect are in motion. The Agency's leaflet describes five types of safeguard. Fixed guards are a permanent part of the machine and are usually preferred for their simplicity and permanence. Interlocked guards are connected to the machine's power or control system so it can't run unless the guard is closed and the guard can't be opened until the dangerous parts have come fully to rest; they should fail to safe on loss of power or malfunction. Adjustable guards accommodate different sizes of stock. Self-adjusting guards open only as far as the stock requires and return to rest afterwards. Safety devices include presence-sensing devices (photoelectric, radio-frequency or electromechanical), pullback devices that withdraw the hands between cycles, and restraint devices that keep the hands within a safe area, with hand-feeding tools where material has to be placed in the danger area."
   },
   {
     section: "Section 34",
@@ -2702,7 +2808,7 @@ const OSH_ACT_REFERENCE = [
   {
     section: "Sections 46 & 46A",
     title: "Accident Notification Timelines",
-    text: "Death or critical injury: the Chief Inspector must be informed immediately by phone, fax, or email, followed by written notice within 48 hours. Incidents with potential for critical injury — fire, explosion, toxic release — carry the same 48-hour written notice requirement. Other injuries causing inability to work or requiring medical attention: written notice within 4 days."
+    text: "A critical injury is one that places life in jeopardy, produces unconsciousness, results in substantial loss of blood, involves a fracture of a leg or arm (not a finger or toe), involves the amputation of a leg, arm, hand or foot (not a finger or toe), consists of burns to a major portion of the body, or causes the loss of sight in an eye. For a death or critical injury, the occupier or employer must notify the Chief Inspector immediately (telephone, fax, email or other means) and send written notice on the prescribed form within 48 hours of learning of it; if a critical injury is later followed by death, written notice is again due within 48 hours. If the occupier is not the employer of the person hurt, the employer must report to the occupier immediately. A dangerous occurrence — an incident that could cause critical injury or harm the safety or health of the public; the Agency names fire, explosion and the release of toxic substances — must be reported immediately by the occupier, with written notice within 48 hours of learning of it. Any other injury that leaves a person unable to do their usual work or needing medical attention (s.46A) is reported on the prescribed form within four days. The Agency may then request supplemental particulars under s.72. See the incident report's reporting guide and the Agency Forms & Brochures tab for what the Agency asks for."
   },
   {
     section: "Section 47",
@@ -3061,7 +3167,12 @@ const PTW_REFERENCE = [
   {
     title: "Common permit-to-work failures on real sites",
     text: "Permit fatigue — renewing a permit as a formality without re-checking conditions that may have changed. Scope creep — starting extra work not actually covered by the permit as written, because it's 'basically the same job.' Poor shift handover — the incoming crew continuing work on a permit issued to a crew that's no longer on site. Skipped re-testing — treating a gas test from hours ago as still valid after a break in work, wind shift, or nearby process change. Every one of these is a documentation habit, not a technical failure — which is exactly why they're preventable."
-  },
+  },,
+  {
+    "title": "Blasting permits — a statutory process, not a site permit",
+    "section": "Public advisory",
+    "text": "Blasting permits are issued by the Commissioner of Police after an OSH compliance inspection, separately from any site safe work permit. The Agency's advisory lists the steps. (1) The applicant submits a letter of application; a copy of the mining licence from the Ministry of Energy and Energy Industries (or evidence that a completed application was received and the applicant is in good standing); Town and Country approval to develop the land; a Certificate of Environmental Clearance from the EMA; a Fire Certificate; a copy of the last permit if applicable; and the blasters' and helpers' qualifications. (2) The Agency inspects and sends reports for the applicant to comply with the OSH Act, asks the police service to run background checks on the blasters and helpers, and asks the Ministry for an updated mining licence status. (3) The Blasting Advisory Committee meets. If the application is approved, the Chief Inspector sends a letter of recommendation to the Commissioner of Police; if it is denied, the Chief Inspector notifies the applicant. (4) The Commissioner of Police issues the blasting permit and sends a copy to the Chief Inspector."
+  }
 ];
 
 // ============================================================
@@ -3107,7 +3218,37 @@ const EMERGENCY_RESPONSE_REFERENCE = [
   {
     title: "Estate mutual aid",
     text: "Point Lisas operates interplant mutual aid arrangements for major emergencies, coordinated through the estate's industry association. The specific activation procedure, contact points, and what resources are shared varies by estate arrangement and isn't set out in the OSH Act itself — obtain your own site's current mutual aid activation procedure directly rather than assuming it matches a generic description. (Flagged as a roadmap item for this app — a fuller, site-specific mutual aid reference can be added once that procedure is confirmed.)"
+  },,
+  {
+    "title": "The legal requirement for a written emergency plan",
+    "section": "s.8(2)",
+    "text": "An occupier with 25 or more persons employed must prepare an emergency plan in writing, based on the s.13A risk assessment, with suitable and rapid means of getting first aid help and transport to hospital, and measures to control a major fire, react to serious damage, evacuate and notify rescue personnel. It goes to the Chief Inspector and to everyone employed there, within three months of employing the 25th person. See the OSH Act tab."
   },
+  {
+    "title": "What the Agency says the plan should include",
+    "section": "Agency guidelines",
+    "text": "A predetermined way of reporting fires and other emergencies; an evacuation policy and procedure; escape procedures and route assignments, with floor plans, maps and safe or refuge areas; the names, titles, departments and phone numbers of the people inside and outside the establishment to contact; procedures for staff who stay to shut down critical plant operations, operate fire extinguishers or do other essential services before they evacuate; rescue and medical duties for designated workers; an assembly location and a way of accounting for everyone after evacuation; distinctive alarms that everyone recognises; and an emergency communications system (public address, portable radio or similar) to alert employees and call police, fire and other services. Plan for reasonably foreseeable incidents, with one plan per site, a way to alert people with disabilities, and named people in control of the incident and key roles such as first aiders."
+  },
+  {
+    "title": "Involving and training employees",
+    "section": "Agency guidelines",
+    "text": "Include employees in the planning and ask them for worst-case scenarios; review the finished plan with them; run drills from time to time; and keep a copy where employees can reach it or give everyone a copy. Keep ready access to the personal information needed in an emergency (home phone, next of kin, medical information). Train people on the types of emergency, how to report them, the alarms, evacuation and shutdown procedures, and brief them on special hazards such as flammables, toxic chemicals, radioactive sources and water-reactive substances. Make clear who is in charge."
+  },
+  {
+    "title": "After an accident or serious incident",
+    "section": "Agency guidelines",
+    "text": "Treat the injured and deal with the immediate danger; make the premises safe; report to the relevant bodies (fire service, police and so on) and to the OSH Agency; and when clearing up, take care not to destroy evidence the investigation will need. If in doubt about what to do or report, check with the OSH Agency (623-OSHA)."
+  },
+  {
+    "title": "Small establishments — appointed person and first aid",
+    "section": "Agency guidelines",
+    "text": "Appoint someone to take charge in an emergency, call an ambulance and look after the first aid equipment, with at least one appointed person available whenever people are at work. Provide a fully equipped, clearly marked first aid box and display notices giving its location and the name of the appointed person or first aider. Where there are special hazards you may need a first aid room, or a qualified or specially trained first aider. First aiders need training suited to the hazards, a valid certificate, and refresher training and re-examination."
+  },
+  {
+    "title": "Major hazard establishments — what the plan should cover",
+    "section": "Agency guidelines",
+    "text": "The Agency lists: a report on the status of the risk assessment and the measures taken to prevent accidents; the probabilities of hazards if control measures or equipment fail at each stage of every process, naming the hazardous substances; the facilities and procedures for immediate control to minimise effects; control room arrangements covering twenty-four hours; safety data sheets for hazardous substances; arrangements for maintaining equipment, control measures and safe procedures; and a statement of all possible sources of accidents involving fire, explosion or the release or leakage of toxic substances, with a plan showing where they could occur and how an emergency near that place and the control room would be controlled."
+  }
 ];
 
 
@@ -3588,7 +3729,8 @@ const GLOSSARY_CATEGORIES = [
   "Permits, watches & authority",
   "Isolation & stored energy",
   "Hazardous areas, gas & fire",
-  "Incidents, reporting & analysis"
+  "Incidents, reporting & analysis",
+  "T&T OSH Act terms"
 ];
 
 const GLOSSARY = [
@@ -3842,6 +3984,86 @@ const GLOSSARY = [
     meaning: "Sort, set in order, shine, standardise, sustain — a housekeeping method.",
     onsite: "Clear walkways and tool control reduce trip hazards and line-of-fire exposure, and make head knockers and knee knockers easier to spot.",
     src: "Common lean and housekeeping usage; Rigzone links layout and 5S with fewer line-of-fire exposures."
+  },
+  {
+    "term": "Occupier",
+    "aka": [
+      "employer vs occupier"
+    ],
+    "cat": 6,
+    "meaning": "The person who has ultimate control over the affairs of an industrial establishment. The employer is the person who employs people for a trade, business, profession, office, vocation or apprenticeship. In many workplaces they are the same; where they aren't, some duties fall on the occupier, some on the employer, and some on both.",
+    "onsite": "On a plant, the host company is usually the occupier and a contractor is the employer of its own crew — so the contractor must report an accident to the occupier immediately, and the occupier reports to the Chief Inspector.",
+    "src": "OSH Act definitions as printed on the Agency's accident notification form, and the Agency's employer guide."
+  },
+  {
+    "term": "Critical injury",
+    "aka": [
+      "serious injury"
+    ],
+    "cat": 6,
+    "meaning": "An injury that places life in jeopardy, produces unconsciousness, results in substantial loss of blood, involves a fractured leg or arm (not a finger or toe), involves an amputated leg, arm, hand or foot (not a finger or toe), consists of burns to a major portion of the body, or causes loss of sight in an eye.",
+    "onsite": "If an injury fits any of these, treat it as reportable immediately — phone the Chief Inspector, then send written notice within 48 hours — and keep the scene as it is. See the incident report's reporting guide.",
+    "src": "OSH Act definition as printed on the Agency's accident notification form (s.46)."
+  },
+  {
+    "term": "Dangerous occurrence",
+    "aka": [
+      "incident with potential"
+    ],
+    "cat": 6,
+    "meaning": "An incident in an industrial establishment that could cause critical injury or harm the safety or health of the public — the Agency names fire, explosion and the release of toxic substances — whether or not anyone was hurt.",
+    "onsite": "A near miss that fits this description is still reportable: the occupier informs the Chief Inspector immediately and sends written notice within 48 hours.",
+    "src": "Agency's employer guide and accident notification form (s.46)."
+  },
+  {
+    "term": "Industrial establishment",
+    "aka": [
+      "place of work"
+    ],
+    "cat": 6,
+    "meaning": "A factory, shop, office, place of work or other premises, other than premises used for residential purposes only or categories the Minister has exempted. The Agency's construction leaflet treats scaffolding as a 'place of work' too.",
+    "onsite": "Most of the Act's occupier duties attach to an industrial establishment, which is wider than just a factory.",
+    "src": "OSH Act definition as printed on the Agency's accident notification form; High Five leaflet."
+  },
+  {
+    "term": "Improvement notice / prohibition notice",
+    "aka": [
+      "inspector's notices"
+    ],
+    "cat": 6,
+    "meaning": "Notices an inspector can issue: an improvement notice requires a contravention to be put right within a set time; a prohibition notice stops an activity or the use of equipment that involves a risk of serious injury.",
+    "onsite": "Comply and tell your supervisor and the permit issuer at once; a prohibition notice means work stops until the Agency is satisfied.",
+    "src": "The Agency's Short Guide for Employees lists issuing improvement and prohibition notices among inspectors' powers. The one-line descriptions here are standard usage — read the notice itself for its terms."
+  },
+  {
+    "term": "Safety practitioner",
+    "aka": [
+      "competent person appointed on request"
+    ],
+    "cat": 6,
+    "meaning": "A person appointed to help with safety and health responsibilities. The Chief Inspector can direct an employer to appoint a competent person, and can direct an occupier to appoint a safety practitioner at the occupier's own expense.",
+    "onsite": "The safety practitioner usually sits on the safety and health committee in an advisory role.",
+    "src": "Agency's employer guide and Emergency Response Planning Guidelines (s.8(2))."
+  },
+  {
+    "term": "Schedule 1 disease",
+    "aka": [
+      "prescribed occupational disease"
+    ],
+    "cat": 6,
+    "meaning": "A disease listed in Schedule 1 of the OSH Act as an occupational disease — for example hearing impairment from noise, vibration disease, sunstroke from extreme temperatures, lead poisoning, and certain cancers and lung diseases.",
+    "onsite": "When an employee is found to have one, the employer must give the Chief Inspector written notice within four days of being told (s.48). Health surveillance exists to catch these early.",
+    "src": "The Agency's Prevention of Occupational Diseases leaflet and employer guide."
+  },
+  {
+    "term": "Reasonably practicable",
+    "aka": [
+      "so far as is reasonably practicable"
+    ],
+    "cat": 6,
+    "meaning": "The standard in many of the Act's duties: the employer must do what is reasonable given the size of the risk, set against the cost, time and effort of removing it. It doesn't mean every risk must be eliminated, but cost alone isn't a reason to leave a serious risk uncontrolled.",
+    "onsite": "The Agency's risk assessment guide says to judge controls against the legal requirement first, then industry standards, then good practice, then what is reasonably practicable.",
+    "src": "The Agency's Guide to Risk Assessment and employee guide (employer duty 'so far as is reasonably practicable')."
   }
 ];
 
@@ -3901,5 +4123,296 @@ const NFPA_704 = {
     "A missing, faded or wrong sign is not proof of no hazard. If the contents of a tank or store aren't marked, treat them as unknown and ask.",
     "NFPA 704 gives responders and workers a quick overview of how bad a material is in a fire or emergency. The supplier's GHS label and SDS tell you how to handle it — the pictograms and SDS guide are just below.",
     "Colour bars that look similar are used under other systems (HMIS, for example, which has its own scale and a PPE section). Check which system a label uses before you read the numbers."
+  ]
+};
+
+
+// ============================================================
+// OSH AGENCY MATERIALS — reporting rules, forms, brochures and the five-step
+// risk assessment method, from the Agency's forms and brochures page
+// (osha.gov.tt). Summaries only; the Agency's own forms and the current Act
+// are the authority. 'read: false' means I could not read that document.
+// ============================================================
+const AGENCY = {
+  "reporting": [
+    {
+      "what": "Death, or a critical injury",
+      "rule": "s.46",
+      "who": "The occupier or employer. If the occupier is not the employer of the person hurt, the employer must report to the occupier immediately.",
+      "when": "Tell the Chief Inspector immediately (telephone, fax, email or other means), then send written notice on the prescribed form within 48 hours of learning of it. If a critical injury is later followed by death, written notice is due again within 48 hours. Preserve the scene (s.47)."
+    },
+    {
+      "what": "A dangerous occurrence",
+      "rule": "s.46",
+      "who": "The occupier.",
+      "when": "An incident that could cause critical injury or harm the safety or health of the public — the Agency names fire, explosion and the release of toxic substances. Inform the Chief Inspector immediately by telephone, fax or email, and send written notice within 48 hours of learning of it."
+    },
+    {
+      "what": "An injury that stops someone doing their usual work, or needs medical attention",
+      "rule": "s.46A",
+      "who": "The employer or occupier.",
+      "when": "Written notice to the Chief Inspector on the prescribed form within four days."
+    },
+    {
+      "what": "An occupational disease listed in Schedule 1",
+      "rule": "s.48",
+      "who": "The employer, once told by or for an employee. (A medical practitioner separately notifies the Chief Medical Officer within 48 hours.)",
+      "when": "Written notice to the Chief Inspector within four days."
+    }
+  ],
+  "critical": [
+    "places life in jeopardy",
+    "produces unconsciousness",
+    "results in substantial loss of blood",
+    "involves the fracture of a leg or arm, but not a finger or toe",
+    "involves the amputation of a leg, arm, hand or foot, but not a finger or toe",
+    "consists of burns to a major portion of the body",
+    "causes the loss of sight in an eye"
+  ],
+  "gather": [
+    {
+      "h": "Section A — immediate notification (telephone, fax or email)",
+      "items": [
+        "Type: accident with critical injury, death, non-critical injury — or an incident with potential for critical injury or that may be prejudicial to public safety or health",
+        "Date, time and location",
+        "Name of the deceased or injured person, their employer and the occupier",
+        "Brief description and the nature and severity of the injury",
+        "Name and telephone number of the person reporting, and the date and time the immediate report was made"
+      ]
+    },
+    {
+      "h": "Section B — description",
+      "items": [
+        "A step-by-step description of what happened",
+        "The tasks, equipment and operations involved",
+        "Immediate actions taken",
+        "The role of each person involved",
+        "The exact address and the location of the scene (warehouse, kitchen, deck of an offshore platform, marine vessel and so on)"
+      ]
+    },
+    {
+      "h": "Section C — the injured person (one sheet for each person)",
+      "items": [
+        "Name, ID / driver's permit / passport number, date of birth, telephone, email and address",
+        "Occupation or job description and start date of employment",
+        "Nationality and gender",
+        "Whether they are a company employee or a member of the public"
+      ]
+    },
+    {
+      "h": "Section D — the injury",
+      "items": [
+        "Nature of the injury and body part injured",
+        "Attending physician and telephone number",
+        "Hospital or clinic name and address",
+        "Date of diagnosis and number of days of injury leave"
+      ]
+    },
+    {
+      "h": "Sections E and F — employer/occupier and the person reporting",
+      "items": [
+        "Employer or occupier: name, address, nature of business, number of employees, telephone, fax and email",
+        "Person reporting: name, occupation, ID number, telephone, fax, email, signature and date"
+      ]
+    }
+  ],
+  "contacts": {
+    "hotline": "623-OSHA (6742)",
+    "tel": "(868) 299-0300",
+    "fax": "(868) 623-5905",
+    "email": "oshainspectorate@gov.tt",
+    "address": "Chief Inspector, OSH Agency, Duke Place, Level 4 & 5, 50–54 Duke Street, Port of Spain",
+    "note": "The fax and email are as printed on the Agency's accident notification form. Confirm them on osha.gov.tt before sending anything time-critical. Sections B–F go with the prescribed form by direct delivery, fax or email."
+  },
+  "forms": [
+    {
+      "name": "Supplemental Particulars of Accident or Major Incident",
+      "ref": "s.72 request; ss.46 & 46A",
+      "text": "Section A is for immediate notification of a critical injury, death or an incident harmful to the public; Sections B–F (description, injured person, injury, employer/occupier, person reporting) go in with the prescribed Form 3. It carries the reporting rules and the definitions of critical injury, industrial establishment and occupier. See the reporting section above.",
+      "read": true
+    },
+    {
+      "name": "Form 03 (OSH Act)",
+      "ref": "likely the 'Prescribed Form 3'",
+      "text": "The Agency's accident form says Sections B–F are submitted together with the Prescribed Form 3, which appears to be this form — the written notice of an accident or injury. I couldn't read it, so open it on the Agency's site and check.",
+      "read": false
+    },
+    {
+      "name": "Form 4 — Notification of Occupational Diseases",
+      "ref": "s.48",
+      "text": "The form for notifying an occupational disease. See the s.48 card on the OSH Act tab for who notifies whom and when (the employer within four days). I couldn't read the form itself.",
+      "read": false
+    },
+    {
+      "name": "Form 12 — Hoist and Lift",
+      "ref": "title only",
+      "text": "Listed on the Agency's forms page as a hoist and lift form. I couldn't read its contents — open it on the Agency's site.",
+      "read": false
+    },
+    {
+      "name": "Form 14 — Notice of Occupation of Factory",
+      "ref": "s.60",
+      "text": "Written notice to the Inspector and the Local Health Authority within one month of occupying or using premises as a factory, or of first using mechanical power in it.",
+      "read": true
+    },
+    {
+      "name": "Form 15 — Notice of Undertaking Building Operations or Works of Engineering Construction",
+      "ref": "s.63",
+      "text": "Written notice to the Inspector for the district within seven days of starting, unless the work is reasonably expected to take under six weeks or notice has already been given for the site. The form quotes the Factories Ordinance 1946 and old fine amounts. Ask your client or the Agency whether a given contract job needs one.",
+      "read": true
+    },
+    {
+      "name": "Boilers Examiner Examination Form",
+      "ref": "title only",
+      "text": "Listed on the Agency's forms page. Not relevant to most contract work; I didn't read it.",
+      "read": false
+    },
+    {
+      "name": "Application for Approval of Building Plan for Factory",
+      "ref": "title only",
+      "text": "Listed on the Agency's forms page. Relevant to someone building or altering a factory; I didn't read it.",
+      "read": false
+    },
+    {
+      "name": "Freedom of Information request form",
+      "ref": "title only",
+      "text": "Listed on the Agency's forms page; a request form for information held by the Agency.",
+      "read": false
+    }
+  ],
+  "brochures": [
+    {
+      "name": "A Guide to Risk Assessment",
+      "where": "OSH Act tab (s.13A) and the five-step method on this tab; the field record's 'Review due' date.",
+      "read": true
+    },
+    {
+      "name": "Emergency Response Planning Guidelines",
+      "where": "Emergency Response tab (six new cards) and the s.8 card on the OSH Act tab.",
+      "read": true
+    },
+    {
+      "name": "Safety and Health in the Use of Hazardous Chemicals at Work",
+      "where": "Chemicals tab (Agency leaflet and risk assessment record cards), the s.6(3)–(6A) card, and the Chemical Handling task.",
+      "read": true
+    },
+    {
+      "name": "The High Five — Five Ways to Reduce Risk on Construction Sites",
+      "where": "Scaffolding, Excavation, Work at Height, Lifting (manual handling) and Housekeeping tasks.",
+      "read": true
+    },
+    {
+      "name": "Guidance on Safety and Health Committees",
+      "where": "OSH Act tab: the committee cards under ss.25E–25F.",
+      "read": true
+    },
+    {
+      "name": "Guidance in Preparing a Safety and Health Policy",
+      "where": "OSH Act tab: Sections 6(7)–6(8).",
+      "read": true
+    },
+    {
+      "name": "A Short Guide for Employees",
+      "where": "OSH Act tab: the Agency and inspectors, the right to refuse unsafe work, and employee duties.",
+      "read": true
+    },
+    {
+      "name": "A Short Guide for Employers",
+      "where": "OSH Act tab: most of the new cards (policy, welfare, young persons, medical examinations, records, penalties) and the Confined Space task.",
+      "read": true
+    },
+    {
+      "name": "Types of Machine Safeguards",
+      "where": "OSH Act tab: Sections 25A–25D.",
+      "read": true
+    },
+    {
+      "name": "The Prevention of Occupational Diseases",
+      "where": "OSH Act tab: s.48 and Schedule 1; heat hazards on the ceiling tasks.",
+      "read": true
+    },
+    {
+      "name": "Safe Handling and Application of Pesticides; Safe Storage, Transport and Disposal of Pesticides",
+      "where": "Chemicals tab: the pesticide guidance card.",
+      "read": true
+    },
+    {
+      "name": "Public Advisory — Guidelines for the Processing of Blasting Permits",
+      "where": "Permit-to-Work tab.",
+      "read": true
+    },
+    {
+      "name": "The Rights and Powers of Inspectors",
+      "where": "Listed on the Agency's page, but I couldn't read it — the Agency and inspectors card on the OSH Act tab covers inspector powers from the employee guide instead.",
+      "read": false
+    }
+  ],
+  "five_steps": [
+    {
+      "step": "1. Identify the hazards",
+      "text": "Walk the workplace and look at what could reasonably cause harm; ask employees; check manufacturers' instructions and data sheets; look back at accident and ill-health records. Consider chemicals, machinery, electricity, noise, manual handling, work at height, vehicles, fire, and the work environment.",
+      "fieldwise": "The JHA tab lists the hazards for the task."
+    },
+    {
+      "step": "2. Decide who might be harmed and how",
+      "text": "Employees, contractors, visitors, the public, and groups at particular risk — young or inexperienced workers, new or expectant mothers, people with disabilities, lone workers, and people who share the workplace.",
+      "fieldwise": "Note the groups at risk in the toolbox talk; the Contractor Induction and Lone Working tasks cover two of them."
+    },
+    {
+      "step": "3. Evaluate the risks and decide on precautions",
+      "text": "Judge existing controls against the legal requirement, then industry standards, then good practice, then what is reasonably practicable. Rank what remains and make an action list: who does what, and by when.",
+      "fieldwise": "Controls with the likelihood and severity rating, and the checklists, in the JHA and PPE & Permits tabs."
+    },
+    {
+      "step": "4. Record the findings and put them into practice",
+      "text": "Record the date and time, who made the assessment, the significant findings, the precautions, and any remaining risk. Employers with 25 or more employees must record the significant findings.",
+      "fieldwise": "Save as field record — it keeps the site, supervisor, permit or work order number and the review date."
+    },
+    {
+      "step": "5. Review and update",
+      "text": "Review the assessment every year, and when there is reason to think it is no longer valid or circumstances change significantly — new machines, substances or procedures, or after an incident.",
+      "fieldwise": "Set a 'Review due' date on the field record; the list flags it when it is overdue."
+    }
+  ],
+  "chemicals": [
+    {
+      "title": "Hazardous chemicals at work — the Agency's leaflet",
+      "items": [
+        "Employees have a right to know what they may be exposed to. The safety data sheet (CSDS or MSDS) comes from the supplier.",
+        "Chemicals enter the body by inhalation (the most common route), ingestion (including eating or smoking with contaminated hands), absorption through the skin, and accidental injection.",
+        "Acute effects follow a brief exposure (rashes, skin irritation, headache, nausea, burns); chronic effects come from repeated or prolonged exposure. The effect depends on the amount, how often and how long, any combined exposures, and the person's sensitivity.",
+        "Employer: clear labels, an unexpired data sheet in language everyone understands, safe disposal of emptied containers that may hold residues, an annual risk assessment, health surveillance, prompt investigation of health complaints, a written report to the Chief Inspector if a label or data sheet cannot be obtained, and reporting of occupational diseases (s.48).",
+        "Employee: read the label before use, use the PPE provided correctly, don't reuse empty drink bottles or chemical containers, don't mix chemicals unless the supplier says so, don't store chemicals with food or store incompatible chemicals together, store flammables appropriately for the hazard, clean spills promptly, work with good ventilation, and report suspected health effects promptly.",
+        "Control in order: eliminate, substitute (for example water-based instead of oil-based paint), engineering controls such as local exhaust ventilation, administrative controls (surveillance, shorter exposure, training and supervision), and PPE last — PPE can leak, fail, hamper the wearer and itself create hazards."
+      ]
+    },
+    {
+      "title": "Chemical risk assessment record — what the Agency's sample captures",
+      "items": [
+        "Substance name and CAS number, and what it is used for",
+        "Hazardous constituents and safety phrases",
+        "How often and for how long people are exposed",
+        "Exposure controls in place",
+        "Training, information and instruction given",
+        "First aid measures",
+        "PPE required",
+        "Fire-fighting measures",
+        "Spillage control",
+        "Disposal",
+        "The leaflet's worked example is diesel fuel for a mobile generator, used in a well-ventilated outdoor area."
+      ]
+    },
+    {
+      "title": "Pesticides and agricultural chemicals — small-scale operators (Agency leaflets)",
+      "items": [
+        "Mixing and loading: only suitably trained people; PPE as the label specifies; mix only what you need, outdoors or in a well-ventilated area; never measure or pour concentrate without suitable gloves or with bare hands; no eating, drinking or smoking; keep fresh water available for washing in an emergency; keep children, pets and bystanders away; label anything you repack.",
+        "Spills: know what was spilled, clean up promptly in the PPE the data sheet names, don't wash a spill away, sprinkle it with sawdust or sand, sweep it into a plastic bag and dispose of it as the label or data sheet says.",
+        "Applying: at a minimum, long trousers, a long-sleeved shirt, goggles and rubber gloves, plus whatever the label lists; don't spray downwind or in rain; never blow a blocked nozzle with your mouth; respect the re-entry period.",
+        "Afterwards: wash the equipment separately and never rinse down a drain; wash working clothes separately; shower with soap; wash skin exposure with running water for several minutes.",
+        "Storage: original containers only (never drink bottles), in a locked, labelled cabinet about 4 ft off the ground, away from food, feed and medical supplies; cool, dry, dark and well ventilated; keep the label legible; don't stockpile; warning signs; authorised persons only.",
+        "Transport: separate from groceries and people, secured upright in the cargo area, protected from rain and sun, with the data sheet and a PPE kit in the vehicle; check the load on the way and the containers afterwards.",
+        "Disposal: triple-rinse empty containers and add the rinse water to the spray tank; make decontaminated containers unusable by puncturing; never burn them; never flush unused product down a sink or drain."
+      ]
+    }
   ]
 };
