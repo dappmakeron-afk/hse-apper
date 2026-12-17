@@ -12,6 +12,7 @@ const state = {
   currentTask: null,
   checks: { toolbox: {}, ppe: {} },
   signoffs: [],
+  toolboxIssues: [],
   incident: null,       // current incident's id when editing an existing one, else null
   incidentSignoffs: [],
   incidentType: "Near-Miss",
@@ -218,6 +219,7 @@ function openTask(id) {
   state.currentTask = task;
   state.checks = { toolbox: {}, ppe: {} };
   state.signoffs = [];
+  state.toolboxIssues = [];
 
   document.getElementById("ticketHead").innerHTML = `
     <p class="ticket-eyebrow">Job Hazard Kit</p>
@@ -279,6 +281,192 @@ function renderJHA(task) {
       .join("");
 }
 
+function tbiEsc(s) {
+  return String(s == null ? "" : s)
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;");
+}
+
+function tbiId() {
+  return "tbi_" + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+}
+
+function tbiSuggestions(task) {
+  const cfg = (typeof TASK_ISSUES !== "undefined" && TASK_ISSUES[task.id]) || { specific: [], generic: [] };
+  const specific = cfg.specific.map((s, i) => ({
+    key: "s" + i,
+    issue: s.issue,
+    rec: "Prevent: " + s.prevent + " If it happens: " + s.respond
+  }));
+  const generic = cfg.generic
+    .map((id) => JOB_ISSUES_GENERIC.find((g) => g.id === id))
+    .filter(Boolean)
+    .map((g) => ({ key: "g_" + g.id, issue: g.title, rec: g.short }));
+  return { specific, generic };
+}
+
+function tbiPrintHtml() {
+  const items = state.toolboxIssues.filter((i) => (i.issue || "").trim() || (i.rec || "").trim());
+  return (
+    `<p class="section-label">Issues raised and recommendations</p>` +
+    (items.length
+      ? `<ol class="tbi-print-list">${items
+          .map(
+            (i) =>
+              `<li><b>${tbiEsc(i.issue || "—")}</b><br>${tbiEsc(i.rec || "")}${
+                i.by ? `<br><i>Raised by: ${tbiEsc(i.by)}</i>` : ""
+              }</li>`
+          )
+          .join("")}</ol>`
+      : `<p class="cswp-legend">None recorded.</p>`)
+  );
+}
+
+function renderToolboxIssues(task) {
+  const host = document.getElementById("tbIssues");
+  if (!host || typeof TASK_ISSUES === "undefined") return;
+  const sug = tbiSuggestions(task);
+  const bySrc = {};
+  sug.specific.concat(sug.generic).forEach((s) => (bySrc[s.key] = s));
+  const added = new Set(state.toolboxIssues.map((i) => i.src).filter(Boolean));
+  const sugCard = (s) => `
+    <div class="tbi-sug">
+      <div class="tbi-sug-txt"><b>${tbiEsc(s.issue)}</b><span class="tbi-sub">${tbiEsc(s.rec)}</span></div>
+      <button type="button" class="mini-btn" data-sug="${s.key}" ${added.has(s.key) ? "disabled" : ""}>${added.has(s.key) ? "Added ✓" : "+ Add"}</button>
+    </div>`;
+  const rows = state.toolboxIssues
+    .map(
+      (i) => `
+    <div class="tbi-row" data-id="${i.id}">
+      <label class="field"><span>Issue</span>
+        <textarea rows="2" data-f="issue" placeholder="What could go wrong, or what has the crew raised?">${tbiEsc(i.issue)}</textarea></label>
+      <label class="field"><span>Recommendation / action agreed</span>
+        <textarea rows="4" data-f="rec" placeholder="What we will do to prevent it, and what to do if it happens">${tbiEsc(i.rec)}</textarea></label>
+      <label class="field"><span>Raised by (optional)</span>
+        <input type="text" data-f="by" value="${tbiEsc(i.by)}" placeholder="Name or role" /></label>
+      <button type="button" class="mini-btn danger" data-del="${i.id}">Remove</button>
+    </div>`
+    )
+    .join("");
+  const nAdded = state.toolboxIssues.length;
+
+  host.innerHTML =
+    `<div class="tbi-editor">` +
+    `<p class="section-label" style="margin-top:24px;">Issues &amp; recommendations for today's job</p>` +
+    `<p class="cswp-legend"><b>Issues</b> are the hazards, problems or concerns for today's job — including anything the crew raises. <b>Recommendations</b> are the actions, controls or rules agreed to prevent or fix each one. Add the suggestions that apply, edit them, and add your own.</p>` +
+    `<p class="cswp-sub" style="margin-top:14px;">Likely on this job${nAdded ? ` · ${nAdded} agreed below` : ""}</p>` +
+    sug.specific.map(sugCard).join("") +
+    `<details class="tbi-more"><summary>More that can happen on any job (${sug.generic.length})</summary>${sug.generic.map(sugCard).join("")}</details>` +
+    `<p class="cswp-sub" style="margin-top:18px;">Agreed for today's talk (${nAdded})</p>` +
+    (rows || `<p class="cswp-none">Nothing added yet. Add the issues the crew raises, and the action agreed for each.</p>`) +
+    `<button type="button" class="btn-secondary" id="tbiAddBlank" style="margin-top:8px;">+ Add your own issue</button>` +
+    `</div>` +
+    `<div class="tbi-print" id="tbiPrint">${tbiPrintHtml()}</div>`;
+
+  host.onclick = (ev) => {
+    const t = ev.target.closest("[data-sug], [data-del], #tbiAddBlank");
+    if (!t) return;
+    if (t.dataset.sug) {
+      const s = bySrc[t.dataset.sug];
+      if (s && !state.toolboxIssues.some((i) => i.src === s.key))
+        state.toolboxIssues.push({ id: tbiId(), issue: s.issue, rec: s.rec, by: "", src: s.key });
+      renderToolboxIssues(task);
+    } else if (t.dataset.del) {
+      state.toolboxIssues = state.toolboxIssues.filter((i) => i.id !== t.dataset.del);
+      renderToolboxIssues(task);
+    } else if (t.id === "tbiAddBlank") {
+      state.toolboxIssues.push({ id: tbiId(), issue: "", rec: "", by: "", src: "" });
+      renderToolboxIssues(task);
+      const ta = host.querySelectorAll(".tbi-row textarea[data-f='issue']");
+      if (ta.length) ta[ta.length - 1].focus();
+    }
+  };
+  host.oninput = (ev) => {
+    const f = ev.target.dataset && ev.target.dataset.f;
+    if (!f) return;
+    const row = ev.target.closest(".tbi-row");
+    const item = row && state.toolboxIssues.find((i) => i.id === row.dataset.id);
+    if (!item) return;
+    item[f] = ev.target.value;
+    const pr = document.getElementById("tbiPrint");
+    if (pr) pr.innerHTML = tbiPrintHtml();
+  };
+}
+
+function renderIssuesReference() {
+  const panel = document.getElementById("refpanel-issues");
+  if (!panel || typeof JOB_ISSUES_GENERIC === "undefined") return;
+  const card = (title, body) => `<div class="ref-card"><p class="ref-card-title">${title}</p>${body}</div>`;
+  const li = (arr) => `<ul class="cswp-consider">${arr.map((t) => `<li>${t}</li>`).join("")}</ul>`;
+  const generic = JOB_ISSUE_CATEGORIES.map((cat, ci) => {
+    const items = JOB_ISSUES_GENERIC.filter((g) => g.cat === ci);
+    return (
+      `<p class="section-label" style="margin-top:22px;">${cat}</p>` +
+      items
+        .map((g) =>
+          card(
+            g.title,
+            `<p class="ref-card-desc"><b>Prevent:</b> ${g.prevent}</p><p class="ref-card-desc"><b>If it happens:</b> ${g.respond}</p><p class="ref-card-when"><b>Then:</b> ${g.report}</p>`
+          )
+        )
+        .join("")
+    );
+  }).join("");
+  const options = TASK_LIBRARY.map((t) => `<option value="${t.id}">${t.label}</option>`).join("");
+
+  panel.innerHTML =
+    `<p class="cswp-legend">Problems that can come up alongside a job, how to prevent them, and what to do if they happen. The same suggestions appear in each task's Toolbox Talk, where the crew can add them to the talk and record their own. This is general guidance — it does not replace first aid training, your site's emergency plan or medical advice.</p>` +
+    card(
+      "Before any job — be ready",
+      li([
+        "Who is the first aider, and where is the first aid kit?",
+        "How will we raise the alarm and call for help — phone, radio, the site emergency number?",
+        "What is the route to the nearest medical facility?",
+        "Where is the muster point, and what do the alarms sound like?",
+        "Does the job need a rescue plan (height, confined space, trench, water), and who is trained and equipped for it?",
+        "Does everyone know that anyone can stop the job?"
+      ])
+    ) +
+    card(
+      "When something goes wrong — the order",
+      li([
+        "<b>Stop</b> the work.",
+        "<b>Make safe</b> — don't create a second casualty.",
+        "<b>Get help</b> — first aider, supervisor, the site emergency number.",
+        "<b>Look after people</b> before equipment.",
+        "<b>Report</b> it the same shift, and leave the scene as it is if anyone is seriously hurt.",
+        "<b>Record</b> it — the Incident / Near-Miss report, and the issue and action in the toolbox talk."
+      ])
+    ) +
+    `<p class="section-label" style="margin-top:22px;">By job — what to expect</p>` +
+    `<label class="field"><select id="issuesJobSelect"><option value="">Choose a job…</option>${options}</select></label>` +
+    `<div id="issuesJobList"></div>` +
+    generic;
+
+  const sel = document.getElementById("issuesJobSelect");
+  if (sel)
+    sel.addEventListener("change", () => {
+      const out = document.getElementById("issuesJobList");
+      const cfg = TASK_ISSUES[sel.value];
+      if (!sel.value || !cfg) {
+        out.innerHTML = "";
+        return;
+      }
+      out.innerHTML =
+        cfg.specific
+          .map((s) =>
+            card(s.issue, `<p class="ref-card-desc"><b>Prevent:</b> ${s.prevent}</p><p class="ref-card-desc"><b>If it happens:</b> ${s.respond}</p>`)
+          )
+          .join("") +
+        `<p class="cswp-legend" style="margin-top:10px;">Also be ready for: ${cfg.generic
+          .map((id) => (JOB_ISSUES_GENERIC.find((g) => g.id === id) || {}).title)
+          .filter(Boolean)
+          .join(" · ")}. Each is covered below.</p>`;
+    });
+}
+
 function renderToolbox(task) {
   const panel = document.getElementById("panel-toolbox");
   panel.innerHTML =
@@ -293,8 +481,10 @@ function renderToolbox(task) {
       </li>`
       )
       .join("") +
-    `</ul>`;
+    `</ul>` +
+    `<div id="tbIssues"></div>`;
   wireChecklist("toolboxList", "toolbox");
+  renderToolboxIssues(task);
 }
 
 function renderPPE(task) {
@@ -1005,6 +1195,9 @@ document.getElementById("saveRecordBtn").addEventListener("click", () => {
     supervisor: document.getElementById("fieldSupervisor").value.trim(),
     permitNo: document.getElementById("fieldPermit") ? document.getElementById("fieldPermit").value.trim() : "",
     reviewDue: document.getElementById("fieldReview") ? document.getElementById("fieldReview").value : "",
+    toolboxIssues: state.toolboxIssues
+      .filter((i) => (i.issue || "").trim() || (i.rec || "").trim())
+      .map((i) => ({ issue: i.issue, rec: i.rec, by: i.by })),
     date: document.getElementById("fieldDate").value || new Date().toISOString().slice(0, 10),
     savedAt: new Date().toISOString(),
     toolboxChecked: Object.values(state.checks.toolbox).filter(Boolean).length,
@@ -1050,7 +1243,7 @@ function renderRecordsList() {
   const query = (document.getElementById("recordsSearch").value || "").trim().toLowerCase();
   const records = query
     ? all.filter((r) =>
-        [r.taskLabel, r.site, r.supervisor, r.permitNo].some((f) => (f || "").toLowerCase().includes(query))
+        [r.taskLabel, r.site, r.supervisor, r.permitNo, (r.toolboxIssues || []).map((i) => (i.issue || "") + " " + (i.rec || "")).join(" ")].some((f) => (f || "").toLowerCase().includes(query))
       )
     : all;
 
@@ -1077,7 +1270,7 @@ function renderRecordsList() {
       </div>
       <div class="record-card-meta">
         ${r.site ? r.site + " · " : ""}${r.supervisor ? r.supervisor + " · " : ""}${r.permitNo ? "Permit/WO " + r.permitNo + " · " : ""}${r.reviewDue ? (r.reviewDue < new Date().toISOString().slice(0, 10) ? "Review OVERDUE (" + r.reviewDue + ") · " : "Review due " + r.reviewDue + " · ") : ""}
-        ${r.hazardCount} hazards · Toolbox ${r.toolboxChecked}/${r.toolboxTotal} · PPE ${r.ppeChecked}/${r.ppeTotal}${
+        ${r.hazardCount} hazards · Toolbox ${r.toolboxChecked}/${r.toolboxTotal} · PPE ${r.ppeChecked}/${r.ppeTotal}${r.toolboxIssues && r.toolboxIssues.length ? " · " + r.toolboxIssues.length + (r.toolboxIssues.length === 1 ? " issue" : " issues") + " noted" : ""}${
         r.crewSigned && r.crewSigned.length ? ` · ${r.crewSigned.length} crew signed` : ""
       }
       </div>
@@ -1563,6 +1756,7 @@ function renderReferenceIfNeeded() {
   renderLiftingReference();
   renderTermsReference();
   renderAgencyReference();
+  renderIssuesReference();
   referenceRendered = true;
 }
 

@@ -4416,3 +4416,1195 @@ const AGENCY = {
     }
   ]
 };
+
+
+// ============================================================
+// JOB ISSUES AND RECOMMENDATIONS — what can go wrong alongside a job, how to
+// prevent it, and what to do if it happens. 'Specific' issues belong to one
+// task; 'generic' ones can happen on any job and each task lists the ones
+// most likely for it. The toolbox talk offers these as suggestions the crew
+// can add, edit or replace with their own. General guidance only — not a
+// substitute for first aid training, the site emergency plan or medical advice.
+// ============================================================
+const JOB_ISSUE_CATEGORIES = ["People & medical", "Weather & environment", "Equipment, power & utilities", "Fire, gas & spills", "Work, permits & people"];
+
+const JOB_ISSUES_GENERIC = [
+  {
+    "id": "injury",
+    "cat": 0,
+    "title": "Someone is injured or found down",
+    "short": "Name the first aider and the route to the nearest medical facility before starting. If someone is hurt: stop work, make the area safe, call for help, control bleeding with firm pressure, and don't move a possible neck or back injury. Report it the same shift — deaths and critical injuries are phoned to the Chief Inspector immediately.",
+    "prevent": "Name the first aider and the route to the nearest medical facility before starting; keep the first aid kit and a way to call for help at the job; avoid working alone on risky tasks.",
+    "respond": "Stop work and make the area safe so you don't create a second casualty. Send for help — the first aider and the site emergency number — and stay with the person. Control bleeding with firm direct pressure. Don't move someone with a possible neck or back injury unless they are in danger. If they are unresponsive and not breathing normally, start CPR if you are trained and use an AED if one is available. Keep them warm and calm, note the time, and send someone to meet the ambulance.",
+    "report": "Tell your supervisor at once. Decide whether it is reportable: a death or critical injury means telephoning the Chief Inspector immediately and leaving the scene undisturbed (ss.46, 47); an injury that stops usual work or needs medical attention is a written notice within four days (s.46A). The incident report's guide walks through it."
+  },
+  {
+    "id": "heat",
+    "cat": 0,
+    "title": "Heat illness",
+    "short": "Water, rest and shade; do hard work in the cooler hours; ease new people in; watch each other. Heat stroke (confusion, collapse, hot dry or very sweaty skin) is an emergency — call for help and cool the person fast.",
+    "prevent": "Water, rest and shade; schedule hard work for the cooler part of the day; ease new workers in over several days; check on each other.",
+    "respond": "Heat exhaustion (heavy sweating, headache, dizziness, nausea, cramps): move to shade or a cool place, loosen or remove extra clothing, give cool water in sips, rest, and don't send them back to work that day. Heat stroke (confusion, hot dry or very sweaty skin, fainting, fits) is an emergency: call for help immediately and cool them as fast as you can with cool wet cloths, fanning and ice packs on the neck, armpits and groin. Don't give drinks to someone who isn't alert.",
+    "report": "Report it as an incident or near miss. Heat-related illness such as sunstroke is a listed occupational disease (Schedule 1) that the employer must report within four days of being told."
+  },
+  {
+    "id": "shock",
+    "cat": 0,
+    "title": "Electric shock",
+    "short": "Isolate and prove dead; use RCD-protected tools and checked leads. If someone is shocked, switch off at the source before touching them, then call for help and get them a medical check even if they feel fine.",
+    "prevent": "Isolate and prove dead; use RCD-protected tools and checked leads; keep water away from electrical work.",
+    "respond": "Don't touch the person while they may still be live. Switch the power off at the source if you can do it safely, or have it isolated, and keep everyone back. Once they are clear, call for help, check breathing and start CPR if needed. Anyone who has had a shock — even if they feel fine — needs a medical check, because heart rhythm problems can appear later. Cool burns with running water.",
+    "report": "Report it as an incident. Any shock that injures someone is reportable (s.46A), and a serious one is a critical injury or dangerous occurrence."
+  },
+  {
+    "id": "sting",
+    "cat": 0,
+    "title": "Bite, sting or allergic reaction",
+    "short": "Look before you reach. Crew with severe allergies tell the supervisor privately and carry their own medication. Back away calmly from nests and animals; give first aid for stings and bites; swelling of the face or throat or trouble breathing is an emergency.",
+    "prevent": "Check roof voids, bushes and gaps before reaching in; anyone with a severe allergy tells the supervisor privately and carries their own medication.",
+    "respond": "Move away calmly from the nest or animal. For a sting: scrape out the sting, wash and cool it, and watch for swelling of the face or throat, breathing difficulty or collapse — that is an emergency: call for help and help the person use their own adrenaline auto-injector if they have one. For a snake bite: keep the person still and calm, immobilise the limb, remove rings and tight items, don't cut, suck or tie it tightly, and get them to hospital fast; remember what the snake looked like but don't try to catch it.",
+    "report": "Record it, and arrange pest control for nests before work resumes."
+  },
+  {
+    "id": "unwell",
+    "cat": 0,
+    "title": "A worker is unwell, fatigued or unfit",
+    "short": "Quick fit-for-work check at the start; nobody works under the influence of an intoxicant. Take anyone who is unwell or exhausted off risky tasks — height, driving, lifting, energy — and don't let them drive.",
+    "prevent": "A quick fit-for-work check at the briefing: rest, illness, medication that causes drowsiness. Employees must not be under the influence of an intoxicant.",
+    "respond": "Take them off the task — especially work at height, driving, lifting and work near energy — and don't let them drive. Get first aid or medical help if needed, tell the supervisor and arrange cover. Handle concerns about alcohol or drugs privately and under the site policy.",
+    "report": "Note it; if an injury or illness follows, report it as under the injury guidance."
+  },
+  {
+    "id": "dropped",
+    "cat": 0,
+    "title": "Something falls, or someone is struck",
+    "short": "Tether tools, use toeboards and barricade the area below. If something falls or someone is struck: stop work above, check people, give first aid, secure the area, and report it — at the least as a near miss.",
+    "prevent": "Tether tools, use toeboards and nets, barricade and sign the area below, and keep people out of the drop zone.",
+    "respond": "Stop the work above, check on anyone below and give first aid. Secure the area so nobody walks under the source, find what failed, and fix it before restarting.",
+    "report": "Report it as a dropped object, even if nobody was hurt — it is a near miss, and the next one may not miss."
+  },
+  {
+    "id": "weather",
+    "cat": 1,
+    "title": "Lightning, heavy rain or high wind",
+    "short": "Agree stop criteria for lightning, heavy rain and wind at the briefing. Lightning: come down and shelter, and wait about 30 minutes after the last thunder. Inspect trenches, scaffolds and equipment before restarting.",
+    "prevent": "Check the forecast, agree stop criteria in the briefing, secure loose materials and sheeting, and know where shelter is.",
+    "respond": "Lightning: stop work at height, on scaffolds, on open ground and near cranes or tall metal structures, and go inside a building or hard-topped vehicle; wait about 30 minutes after the last thunder before restarting. Heavy rain: stop electrical, trench, roof and lifting work, remember surfaces and ground become slippery or flooded, and inspect trenches and scaffolds before anyone goes back. High wind: stop lifts, MEWP work and handling of sheet material when the wind reaches the equipment's limit or sheets start to lift.",
+    "report": "Record the stoppage and any damage, and check equipment and permits before restarting."
+  },
+  {
+    "id": "power",
+    "cat": 2,
+    "title": "Power, lighting or ventilation fails",
+    "short": "Check emergency lighting and backups first. If power, lights or ventilation fail: stop and make safe; treat lost ventilation in an enclosed space as an evacuation; recheck isolations before restarting.",
+    "prevent": "Check emergency lighting and torches; confirm backup for critical ventilation or air supplies; don't rely on a single source of ventilation for an enclosed space.",
+    "respond": "Stop work and make safe: stop moving equipment and secure loads and tools. In a confined space or enclosed area, treat loss of ventilation as an evacuation. In the dark, use torches or emergency lighting and don't climb or walk through hazards. Don't restart equipment until it is confirmed safe — an unexpected restart is a hazard, so check isolations still hold.",
+    "report": "Tell the supervisor and permit issuer, and revalidate the permit conditions before restarting."
+  },
+  {
+    "id": "tool",
+    "cat": 2,
+    "title": "Equipment, tool or lifting gear fails",
+    "short": "Inspect tools and gear before use. If one fails: stop, make safe, tag it out and replace it with inspected equipment. A failure under load is a near miss — report it.",
+    "prevent": "Inspect before use; use only tools and gear that are in test; don't overload or improvise.",
+    "respond": "Stop using it, make the area safe, check for injuries, and tag it out of service so nobody picks it up. Don't repair it on the spot unless you are authorised. Replace it with inspected equipment. If it failed under load or in use, keep it for inspection.",
+    "report": "Report the failure with the tag or serial details."
+  },
+  {
+    "id": "fire",
+    "cat": 3,
+    "title": "Fire or smoke",
+    "short": "Keep combustibles clear and know the alarm, extinguishers and exits. On a fire: raise the alarm, evacuate to the muster point, and fight it only if it is small and you have a clear exit behind you.",
+    "prevent": "Keep combustibles away; hot work controls and a fire watch; know where the alarm, extinguishers and exits are.",
+    "respond": "Raise the alarm and tell the control room, and get people out to the muster point. Fight a fire only if it is small, you are trained, you have the right extinguisher and a clear exit behind you. Shut off fuel or power only if it is safe. Close doors behind you. Account for everyone at the muster point and tell responders what is burning and whether anyone is missing.",
+    "report": "A fire or explosion may be a dangerous occurrence: the occupier telephones the Chief Inspector immediately and sends written notice within 48 hours (s.46)."
+  },
+  {
+    "id": "gas",
+    "cat": 3,
+    "title": "Gas alarm, spill or chemical release",
+    "short": "Know the hazards, alarm tones, wind direction, muster point and escape route. Treat every gas alarm as real: stop, move upwind or crosswind, don't go back for tools, and wait for the all-clear.",
+    "prevent": "Know the hazards in the area, the alarm tones, the muster point and the wind direction; keep escape sets and the SDS to hand; keep incompatible chemicals apart.",
+    "respond": "Treat every gas alarm as real. Stop work, alert others, and move upwind or crosswind to the muster point — don't go back for tools. Don't enter to help unless you are trained and equipped. For a spill: stop the source only if it is safe, keep people and ignition sources away, contain it with the right kit, and don't wash it to a drain. For skin or eye contact, flush with water for at least 15 minutes. Wait for the all-clear from a competent person.",
+    "report": "Report every release, however small; environmental notification duties may apply (see the Environmental (EMA) tab)."
+  },
+  {
+    "id": "unexpected",
+    "cat": 4,
+    "title": "An unexpected hazard is found",
+    "short": "Check drawings and scan before digging or drilling. If you find something unexpected — an unmarked pipe or cable, suspected asbestos, an unknown liquid or powder — stop, keep clear, tell the supervisor and permit issuer, and don't continue until it has been assessed.",
+    "prevent": "Check drawings and records, scan before digging or drilling, and treat old buildings and unmarked services as unknown.",
+    "respond": "Stop, step back and keep others away; don't touch, break, move or open it. Examples: an unmarked pipe or cable, suspected asbestos, an unknown liquid or powder, a damaged structure, a buried service, a gas smell. Make the area safe, tell the supervisor and permit issuer, and don't resume until a competent person has assessed it and the JHA and permit have been updated.",
+    "report": "Record what, where, when and who was nearby, and photograph it from a safe distance."
+  },
+  {
+    "id": "permit",
+    "cat": 4,
+    "title": "The permit expires or the job changes",
+    "short": "Read the permit scope and conditions at the briefing and revalidate when required. If the job or conditions change, stop, get the permit amended and update the JHA and briefing before carrying on.",
+    "prevent": "Read the permit conditions, agree the scope and stop points at the briefing, and revalidate before each shift as the permit requires.",
+    "respond": "Don't carry on outside the permit's scope, area, equipment or time. If the job changes — a new area, method or equipment — stop, get the permit amended or a new one issued, update the JHA and brief the crew again. If the permit's conditions can no longer be met, stop work and make safe.",
+    "report": "Record the change, and make sure the sign-offs and the Job Safety Briefing are redone."
+  },
+  {
+    "id": "others",
+    "cat": 4,
+    "title": "Other crews or unauthorised people enter your area",
+    "short": "Barricade and sign the area and coordinate with other crews through the permit issuer. If another crew or an unauthorised person enters, stop the overlapping work and agree the sequence before restarting.",
+    "prevent": "Barricade and sign the area, coordinate through the permit issuer, and share plans at the start (simultaneous operations).",
+    "respond": "Stop the overlapping work, warn the person and escort them out. Agree with the other crew how to sequence the work before restarting; if you can't agree, call the permit issuer. Keep the barricades up.",
+    "report": "Report repeated entries or conflicts."
+  },
+  {
+    "id": "comms",
+    "cat": 4,
+    "title": "Communication fails",
+    "short": "Test radios and phones at the start and agree a backup. If communication fails, stop critical tasks, and treat someone who can't be reached as an emergency after an agreed time.",
+    "prevent": "Test radios and phones at the start, agree hand signals and a backup, and make sure the person who must be reached can be.",
+    "respond": "Stop critical tasks — lifts, entries, work at height — until communication is restored or an alternative is in place. Send a runner or use the backup channel. If someone can't be raised after the agreed time, treat it as an emergency.",
+    "report": "Report the failure and fix it before restarting."
+  },
+  {
+    "id": "incident",
+    "cat": 4,
+    "title": "A near miss or incident happens",
+    "short": "Report every near miss and incident — reporting is not punished. After one: look after people, make safe, leave the scene as it is if anyone is seriously hurt, and report the same shift.",
+    "prevent": "Brief that every near miss is reported and that reporting won't be punished.",
+    "respond": "Stop and make safe; look after people first; leave the scene as it is if anyone is seriously hurt or the Agency may need to see it; gather names and facts; report to the supervisor during the shift. Don't tidy up the evidence. Use the Incident / Near-Miss report in Fieldwise and the OSH Agency guide on it.",
+    "report": "Share what was learned at the next briefing, and look for the root cause, not just the immediate one."
+  },
+  {
+    "id": "concern",
+    "cat": 4,
+    "title": "A worker raises a concern or refuses unsafe work",
+    "short": "Anyone can stop the job. Listen, stop the task, check the concern together and fix or explain it; never penalise a worker for raising it or for refusing unsafe work (s.20A).",
+    "prevent": "Make it clear in the briefing that anyone can stop the job, and that the Act protects the right to refuse unsafe work.",
+    "respond": "Listen, stop the task and check the concern together on site. Fix it, or explain clearly and record why it is safe. Don't discipline or pressure the person — penalising someone for acting on safety is prohibited (s.20A). If it isn't resolved, take it to the safety and health committee or safety representative, and to the Agency (623-OSHA).",
+    "report": "Record it and follow up. The right to refuse is in ss.14–21 (see the OSH Act tab)."
+  },
+  {
+    "id": "inspector",
+    "cat": 4,
+    "title": "An OSH inspector arrives",
+    "short": "Keep the permit, JHA, toolbox record, equipment certificates and training records at the job. If an OSH inspector arrives, be courteous, call the supervisor and permit issuer, and show the records.",
+    "prevent": "Keep the permit, JHA, toolbox talk and sign-off records, equipment certificates and training records ready at the job.",
+    "respond": "Be courteous and tell your supervisor and the permit issuer straight away. Inspectors can enter, inspect, photograph and examine premises and take samples at any time, can investigate accidents, and can issue improvement and prohibition notices. Show the records, answer honestly and don't obstruct. Follow any notice and tell your manager at once.",
+    "report": "Note the inspector's name, what they asked for and any notices issued."
+  }
+];
+
+const TASK_ISSUES = {
+  "hot-work": {
+    "specific": [
+      {
+        "issue": "Flammable vapour or a rising gas reading near the work",
+        "prevent": "Gas test before starting and as the permit requires; keep checking if the area, process or weather changes.",
+        "respond": "Stop hot work, shut the gas off at the cylinder if it is safe, and withdraw; don't restart until a competent person retests and the permit is revalidated."
+      },
+      {
+        "issue": "Sparks or slag starting a fire out of sight",
+        "prevent": "Clear or cover combustibles, wet down the area, close off openings, and keep the fire watch for the time the permit sets after the work ends.",
+        "respond": "Stop work; use the nearby extinguisher only if the fire is small and you have a clear exit, otherwise raise the alarm and evacuate."
+      },
+      {
+        "issue": "A leaking cylinder, hose or regulator, or a flashback",
+        "prevent": "Check hoses, regulators and flashback arrestors before use; keep cylinders upright, secured and away from heat.",
+        "respond": "Close the cylinder valve if it is safe, move people away, ventilate and keep ignition sources out; tag the equipment out and report it."
+      },
+      {
+        "issue": "Burns, arc eye or fume symptoms",
+        "prevent": "Use screens, shaded eye protection, FR clothing and ventilation or extraction; don't work in dense fume.",
+        "respond": "Cool burns under running water for at least 10 minutes and cover loosely; for arc eye or breathing problems, stop work and get medical help."
+      }
+    ],
+    "generic": [
+      "injury",
+      "incident",
+      "unexpected",
+      "permit",
+      "concern",
+      "inspector",
+      "fire",
+      "gas",
+      "heat",
+      "tool",
+      "others",
+      "comms"
+    ]
+  },
+  "confined-space": {
+    "specific": [
+      {
+        "issue": "A gas alarm, a worker feeling unwell, or the atmosphere changing",
+        "prevent": "Monitor continuously and agree signals; the attendant stays outside.",
+        "respond": "Everyone out immediately by the planned route; the attendant raises the alarm, and nobody goes in to help without rescue training and equipment."
+      },
+      {
+        "issue": "Losing contact with the person inside",
+        "prevent": "Check communication before entry; use a retrieval line where fitted and keep the entry log.",
+        "respond": "The attendant stays outside and calls the rescue team, using the retrieval line only if it can be done without entering."
+      },
+      {
+        "issue": "Ventilation stopping or an air line failing",
+        "prevent": "Check ventilation before entry and have a backup; protect the duct from damage.",
+        "respond": "Treat it as an emergency evacuation; don't re-enter until the atmosphere is retested and the permit is revalidated."
+      },
+      {
+        "issue": "Disturbing residue that releases gas or vapour",
+        "prevent": "Clean, purge and test before entry; keep testing while cleaning or moving sludge and scale.",
+        "respond": "Withdraw at the first alarm or smell and report it; re-enter only after retesting and ventilating."
+      }
+    ],
+    "generic": [
+      "injury",
+      "incident",
+      "unexpected",
+      "permit",
+      "concern",
+      "inspector",
+      "gas",
+      "power",
+      "comms",
+      "heat",
+      "unwell",
+      "others"
+    ]
+  },
+  "work-at-height": {
+    "specific": [
+      {
+        "issue": "A fall that leaves someone hanging in a harness",
+        "prevent": "Have a rescue plan and equipment before starting; never work alone at height.",
+        "respond": "Raise the alarm and rescue quickly — a person hanging motionless in a harness can be injured within minutes — and send them for a medical check even if they feel fine."
+      },
+      {
+        "issue": "A fragile surface or a doubtful anchor point",
+        "prevent": "Treat roof sheets, skylights and ceilings as fragile; use anchors confirmed as rated.",
+        "respond": "Stop, don't load it, and descend by the safe route; tag the anchor or surface and tell the supervisor."
+      },
+      {
+        "issue": "A damaged ladder, platform or guardrail",
+        "prevent": "Inspect before each use and tag out damage.",
+        "respond": "Stop using it, make the area safe, and repair or replace it before anyone goes up."
+      },
+      {
+        "issue": "Tools or materials falling on people below",
+        "prevent": "Tether tools, use toeboards and barricade the area below.",
+        "respond": "Stop the work above, check on anyone below, and fix the cause before restarting."
+      }
+    ],
+    "generic": [
+      "injury",
+      "incident",
+      "unexpected",
+      "permit",
+      "concern",
+      "inspector",
+      "weather",
+      "dropped",
+      "tool",
+      "heat",
+      "unwell",
+      "comms"
+    ]
+  },
+  "loto": {
+    "specific": [
+      {
+        "issue": "A lock that can't be removed, or an absent lock owner",
+        "prevent": "Each person uses their own lock and a lock register; agree the handover for shift change.",
+        "respond": "Don't cut a lock; follow the site procedure to confirm the owner is clear of the equipment, with authorisation from the supervisor and permit issuer."
+      },
+      {
+        "issue": "Equipment starting or moving during the try",
+        "prevent": "Clear everyone from the machine before the try-start.",
+        "respond": "Stop, re-isolate and investigate; report it as a near miss."
+      },
+      {
+        "issue": "Stored energy found after isolation",
+        "prevent": "Identify every energy source, including pressure, springs, gravity and heat.",
+        "respond": "Stop, release or restrain the energy safely to the procedure, and update the isolation before work continues."
+      },
+      {
+        "issue": "The job running past the shift",
+        "prevent": "Plan group lockout and handover locks before the shift ends.",
+        "respond": "Never leave locks unattended or unrecorded; hand over with a written record and a walk-down."
+      }
+    ],
+    "generic": [
+      "injury",
+      "incident",
+      "unexpected",
+      "permit",
+      "concern",
+      "inspector",
+      "shock",
+      "others",
+      "comms",
+      "unwell"
+    ]
+  },
+  "lifting": {
+    "specific": [
+      {
+        "issue": "A load slipping, swinging or becoming unstable",
+        "prevent": "Check slings, the centre of gravity and tag lines before lifting.",
+        "respond": "Warn people, clear the area and lower the load if it is safe — never try to stop a load with your hands."
+      },
+      {
+        "issue": "Wind rising or an overload alarm sounding",
+        "prevent": "Know the wind limit and the safe working load before the lift.",
+        "respond": "Stop the lift, set the load down safely and secure the boom or gear."
+      },
+      {
+        "issue": "A crane or load touching a power line",
+        "prevent": "Survey for overhead lines and keep the required clearance.",
+        "respond": "The operator stays in the cab and warns others to keep away; nobody touches the machine until the line is isolated. Leave only if there is a fire, jumping clear with feet together and shuffling away."
+      },
+      {
+        "issue": "Strain or back injury during manual handling",
+        "prevent": "Use mechanical aids, team lifts and lighter loads where practicable.",
+        "respond": "Stop, rest and report it; don't push through pain."
+      }
+    ],
+    "generic": [
+      "injury",
+      "incident",
+      "unexpected",
+      "permit",
+      "concern",
+      "inspector",
+      "weather",
+      "dropped",
+      "tool",
+      "comms",
+      "others"
+    ]
+  },
+  "excavation": {
+    "specific": [
+      {
+        "issue": "Sides cracking or soil falling into the trench",
+        "prevent": "Use a protective system for trenches of 5 ft (1.5 m) or more, keep spoil at least 2 ft back, and inspect daily.",
+        "respond": "Everyone out at once by the safe access; don't go back in to rescue until it is made safe — a second collapse is likely — and call emergency services."
+      },
+      {
+        "issue": "Striking a buried cable, pipe or gas line",
+        "prevent": "Locate and scan services, and hand-dig near them.",
+        "respond": "Stop and move away. Cable: keep clear and have it isolated. Gas: evacuate and remove ignition sources. Water: stop the flow if possible. Tell the supervisor at once."
+      },
+      {
+        "issue": "Water entering the trench, or heavy rain",
+        "prevent": "Plan drainage and check the forecast; inspect after rain.",
+        "respond": "Get out and stay out until a competent person has inspected and dewatered safely."
+      },
+      {
+        "issue": "Gas or a smell coming from the ground",
+        "prevent": "Test the atmosphere in deep trenches and near lines.",
+        "respond": "Withdraw upwind, stop work, and don't re-enter until it is tested and cleared."
+      }
+    ],
+    "generic": [
+      "injury",
+      "incident",
+      "unexpected",
+      "permit",
+      "concern",
+      "inspector",
+      "weather",
+      "gas",
+      "shock",
+      "others",
+      "tool"
+    ]
+  },
+  "scaffolding": {
+    "specific": [
+      {
+        "issue": "A damaged, modified or untagged scaffold",
+        "prevent": "Use only tagged, inspected scaffolds and never alter one yourself.",
+        "respond": "Don't use it; tell the scaffolder and supervisor, and put a red tag or barrier on it."
+      },
+      {
+        "issue": "A scaffold moving, leaning or settling",
+        "prevent": "Sound footing, base plates, ties and loading within limits.",
+        "respond": "Clear everyone off, barricade it and call the competent person; nobody climbs it until it is rechecked."
+      },
+      {
+        "issue": "Head knockers and knee knockers along the walkway",
+        "prevent": "Walk the route at head and knee height before the crew uses it; fix, pad or mark protruding ends.",
+        "respond": "First aid and a head-injury check for anyone struck, then fix the cause and report it."
+      },
+      {
+        "issue": "Wind or a storm on the scaffold",
+        "prevent": "Know the stop criteria; secure sheeting and materials.",
+        "respond": "Clear the scaffold, secure loose items, and inspect before using it again."
+      }
+    ],
+    "generic": [
+      "injury",
+      "incident",
+      "unexpected",
+      "permit",
+      "concern",
+      "inspector",
+      "weather",
+      "dropped",
+      "tool",
+      "unwell",
+      "heat"
+    ]
+  },
+  "housekeeping": {
+    "specific": [
+      {
+        "issue": "Slips and trips from cables, hoses and wet floors",
+        "prevent": "Keep walkways clear, route cables overhead or covered, and clean spills at once.",
+        "respond": "First aid, fix the cause immediately, and report it even if nobody was hurt."
+      },
+      {
+        "issue": "Blocked exits or fire equipment",
+        "prevent": "Keep exits and extinguisher access clear at all times.",
+        "respond": "Clear it immediately and tell the supervisor — don't leave it for later."
+      },
+      {
+        "issue": "Unknown containers or waste found",
+        "prevent": "Check areas before clearing and don't move what you can't identify.",
+        "respond": "Don't touch or open it; keep people away and ask a competent person to identify it."
+      },
+      {
+        "issue": "Pests in cleared areas — wasps, rats, snakes",
+        "prevent": "Look before you reach; wear gloves and boots; keep waste covered.",
+        "respond": "Back away calmly; first aid for bites or stings; arrange pest control."
+      }
+    ],
+    "generic": [
+      "injury",
+      "incident",
+      "unexpected",
+      "permit",
+      "concern",
+      "inspector",
+      "sting",
+      "gas",
+      "fire",
+      "dropped"
+    ]
+  },
+  "painting": {
+    "specific": [
+      {
+        "issue": "Solvent fumes causing dizziness or headache",
+        "prevent": "Ventilate, use a respirator matched to the product, and take breaks in fresh air.",
+        "respond": "Stop, move to fresh air, and get medical help if symptoms continue or are severe."
+      },
+      {
+        "issue": "Fire from solvents, sparks or rags",
+        "prevent": "No ignition sources; put solvent-soaked rags in a closed metal container.",
+        "respond": "Stop; use the right extinguisher only if the fire is small and you have a clear exit, otherwise raise the alarm and evacuate."
+      },
+      {
+        "issue": "A paint or solvent splash to the skin or eyes",
+        "prevent": "Goggles, gloves and long sleeves; eyewash nearby.",
+        "respond": "Flush with water for at least 15 minutes, remove contaminated clothing and get medical help; take the SDS."
+      },
+      {
+        "issue": "Old paint that may contain lead",
+        "prevent": "Test before sanding, scraping or burning old coatings.",
+        "respond": "Stop, keep it wet, keep people out, and have it assessed before going on."
+      }
+    ],
+    "generic": [
+      "injury",
+      "incident",
+      "unexpected",
+      "permit",
+      "concern",
+      "inspector",
+      "gas",
+      "fire",
+      "heat",
+      "unwell",
+      "sting"
+    ]
+  },
+  "civil-work": {
+    "specific": [
+      {
+        "issue": "Wet cement or concrete burns",
+        "prevent": "Gloves, boots and long sleeves; wash off splashes promptly.",
+        "respond": "Wash with plenty of water, remove contaminated clothing, rinse eyes for at least 15 minutes, and get medical help for eye contact or burns."
+      },
+      {
+        "issue": "Formwork or falsework starting to give way",
+        "prevent": "Design and inspect before pouring; don't overload.",
+        "respond": "Clear everyone from below and around it, stop the pour, and call the competent person."
+      },
+      {
+        "issue": "Someone impaled on, or struck by, rebar",
+        "prevent": "Cap or guard protruding rebar.",
+        "respond": "Don't pull the person off; call emergency services and keep them still while rescuers cut the bar free."
+      },
+      {
+        "issue": "Dust from cutting concrete or masonry",
+        "prevent": "Use wet cutting or extraction and a respirator.",
+        "respond": "Stop and fix the controls; anyone with breathing symptoms gets medical advice."
+      },
+      {
+        "issue": "Plant and pedestrians in the same area",
+        "prevent": "Segregate them and use banksmen.",
+        "respond": "Stop the plant, clear the area, and report the near miss."
+      }
+    ],
+    "generic": [
+      "injury",
+      "incident",
+      "unexpected",
+      "permit",
+      "concern",
+      "inspector",
+      "heat",
+      "weather",
+      "dropped",
+      "tool",
+      "others",
+      "unwell"
+    ]
+  },
+  "electrical-work": {
+    "specific": [
+      {
+        "issue": "A failed prove-dead test, or an unexpectedly live conductor",
+        "prevent": "Isolate, lock, test the tester, test the equipment, test the tester again.",
+        "respond": "Stop; don't proceed; find and isolate the live source, and report it as a near miss."
+      },
+      {
+        "issue": "Back-feed or an unexpected supply",
+        "prevent": "Identify every source, including generators, UPS units and capacitors.",
+        "respond": "Stop, isolate again and prove dead before continuing."
+      },
+      {
+        "issue": "An arc flash or fault injuring someone",
+        "prevent": "Arc-rated PPE as assessed, boundaries and barriers.",
+        "respond": "Call emergency services, cool burns with running water, don't remove clothing stuck to the skin, and treat the event as a dangerous occurrence."
+      },
+      {
+        "issue": "Shock from a tool or lead",
+        "prevent": "RCD-protected supply and checked leads.",
+        "respond": "Don't touch the person until the power is off; get a medical check even if they feel fine."
+      }
+    ],
+    "generic": [
+      "injury",
+      "incident",
+      "unexpected",
+      "permit",
+      "concern",
+      "inspector",
+      "shock",
+      "fire",
+      "power",
+      "comms",
+      "tool"
+    ]
+  },
+  "vehicle-operations": {
+    "specific": [
+      {
+        "issue": "A collision or near collision on site",
+        "prevent": "Speed limits, designated routes, banksmen and seat belts.",
+        "respond": "Stop and secure the scene, check everyone, don't move the vehicles unless needed for safety, and report it; call the police where the law requires."
+      },
+      {
+        "issue": "Breaking down in a roadway or hazardous area",
+        "prevent": "Pre-use checks, including fuel and tyres.",
+        "respond": "Hazard lights and warning triangles, move people to safety; in a classified area don't restart or use ignition sources until cleared."
+      },
+      {
+        "issue": "A reversing incident or a pedestrian in the blind spot",
+        "prevent": "Use a banksman and keep pedestrian routes separate.",
+        "respond": "Stop, check for casualties, and report it; review the route."
+      },
+      {
+        "issue": "A fuel or oil leak",
+        "prevent": "Check for leaks at pre-use.",
+        "respond": "Stop the leak if it is safe, keep ignition sources away, contain it and report it."
+      },
+      {
+        "issue": "A driver who is tired or unwell",
+        "prevent": "Fit-for-work check and limited hours.",
+        "respond": "Take them off driving and arrange another driver."
+      }
+    ],
+    "generic": [
+      "injury",
+      "incident",
+      "unexpected",
+      "permit",
+      "concern",
+      "inspector",
+      "unwell",
+      "weather",
+      "others",
+      "fire",
+      "comms"
+    ]
+  },
+  "lone-working": {
+    "specific": [
+      {
+        "issue": "A missed check-in",
+        "prevent": "Agree check-in times and who takes the call.",
+        "respond": "Try to reach the person, then follow the search procedure without delay."
+      },
+      {
+        "issue": "A medical event or injury with no one nearby",
+        "prevent": "Use a man-down device or regular contact, and avoid lone work on risky tasks.",
+        "respond": "Raise the alarm if possible; whoever is called sends first aid straight away."
+      },
+      {
+        "issue": "A confrontation or an unwanted visitor",
+        "prevent": "Tell others where you will be, and know your exit.",
+        "respond": "Leave, call for help and report it."
+      },
+      {
+        "issue": "A vehicle or equipment problem far from help",
+        "prevent": "Check equipment before going out and carry a charged phone or radio.",
+        "respond": "Stay with the vehicle where it is safe, and call for help."
+      }
+    ],
+    "generic": [
+      "injury",
+      "incident",
+      "unexpected",
+      "permit",
+      "concern",
+      "inspector",
+      "comms",
+      "unwell",
+      "sting",
+      "weather",
+      "heat"
+    ]
+  },
+  "marine-jetty": {
+    "specific": [
+      {
+        "issue": "Someone falls into the water",
+        "prevent": "PFD on, rails and chains in place, and no work at the edge alone.",
+        "respond": "Shout, keep your eyes on the person, throw a lifebuoy and call marine control; don't dive in. Get medical care for anyone pulled out, even if they seem fine."
+      },
+      {
+        "issue": "A mooring line parting or a vessel moving",
+        "prevent": "Keep out of snap-back zones and monitor the lines.",
+        "respond": "Stop the work, clear the area and report to marine control."
+      },
+      {
+        "issue": "A leak or release during product transfer",
+        "prevent": "Check hoses and connections and agree the emergency stop.",
+        "respond": "Stop the transfer using the emergency shutdown, raise the alarm and move upwind."
+      },
+      {
+        "issue": "Weather, swell or visibility changing",
+        "prevent": "Agree the limits for stopping work.",
+        "respond": "Stop work and secure the area."
+      },
+      {
+        "issue": "Slips on wet or algae-covered surfaces",
+        "prevent": "Non-slip footwear; clean and sign wet areas.",
+        "respond": "First aid, then fix the surface and report it."
+      }
+    ],
+    "generic": [
+      "injury",
+      "incident",
+      "unexpected",
+      "permit",
+      "concern",
+      "inspector",
+      "weather",
+      "gas",
+      "fire",
+      "comms",
+      "heat",
+      "others"
+    ]
+  },
+  "waste-handling": {
+    "specific": [
+      {
+        "issue": "An unlabelled or unknown drum",
+        "prevent": "Label everything and check before moving it.",
+        "respond": "Don't open or move it; keep people away; ask a competent person to identify it."
+      },
+      {
+        "issue": "Incompatible wastes mixing and reacting",
+        "prevent": "Segregate wastes and check compatibility on the SDS.",
+        "respond": "Evacuate, don't add water unless the SDS says it is safe, and call the response team."
+      },
+      {
+        "issue": "A cut or puncture from contaminated waste",
+        "prevent": "Cut-resistant gloves and sharps containers.",
+        "respond": "Wash well, give first aid, and get medical advice for any puncture."
+      },
+      {
+        "issue": "A leaking container",
+        "prevent": "Check containers and use secondary containment.",
+        "respond": "Contain it with the right kit, keep it from drains, and report it."
+      },
+      {
+        "issue": "Pests and vermin",
+        "prevent": "Keep waste covered and cleared.",
+        "respond": "Back away calmly; first aid for bites or stings; arrange pest control."
+      }
+    ],
+    "generic": [
+      "injury",
+      "incident",
+      "unexpected",
+      "permit",
+      "concern",
+      "inspector",
+      "gas",
+      "fire",
+      "sting",
+      "tool"
+    ]
+  },
+  "contractor-induction": {
+    "specific": [
+      {
+        "issue": "A worker arriving without induction, PPE or certificates",
+        "prevent": "Check before the worker starts, and make no exceptions.",
+        "respond": "Hold the worker back, complete the induction and checks first, and tell their supervisor."
+      },
+      {
+        "issue": "Language or reading difficulty",
+        "prevent": "Use plain words, pictures and demonstrations.",
+        "respond": "Ask the person to explain it back, and use an interpreter or buddy if needed."
+      },
+      {
+        "issue": "A visitor or another contractor in a restricted area",
+        "prevent": "Escort visitors and mark restricted areas.",
+        "respond": "Stop work, escort them out and report it."
+      },
+      {
+        "issue": "A worker mentioning a condition or medication that may affect safety",
+        "prevent": "Ask the fit-for-work question privately.",
+        "respond": "Keep it confidential, adjust the work, and get medical advice."
+      }
+    ],
+    "generic": [
+      "injury",
+      "incident",
+      "unexpected",
+      "permit",
+      "concern",
+      "inspector",
+      "unwell",
+      "others",
+      "comms"
+    ]
+  },
+  "hand-power-tools": {
+    "specific": [
+      {
+        "issue": "Kickback, a shattered disc or a guard failing",
+        "prevent": "Check the disc rating and the guards, use both hands, and stand out of the line of the disc.",
+        "respond": "Stop, check for injuries, tag the tool out and replace it."
+      },
+      {
+        "issue": "A cut, amputation or crush injury to the hand",
+        "prevent": "Use guards and cut-resistant gloves, and clamp the work.",
+        "respond": "Control bleeding with firm pressure and call for help; keep any amputated part clean, wrapped in a moist cloth and in a bag, kept cool but not directly on ice."
+      },
+      {
+        "issue": "Sparks starting a fire",
+        "prevent": "Hot work controls, a fire watch and an extinguisher when grinding.",
+        "respond": "Stop; put out a small fire only if it is safe, otherwise raise the alarm."
+      },
+      {
+        "issue": "Tingling hands or ringing in the ears",
+        "prevent": "Rotate tasks, use low-vibration tools and wear hearing protection.",
+        "respond": "Report it early — it may mean health surveillance is needed."
+      },
+      {
+        "issue": "A damaged lead, or a shock from the tool",
+        "prevent": "RCD protection and inspected leads.",
+        "respond": "Don't touch the person until the power is off; tag out the tool."
+      }
+    ],
+    "generic": [
+      "injury",
+      "incident",
+      "unexpected",
+      "permit",
+      "concern",
+      "inspector",
+      "shock",
+      "fire",
+      "tool",
+      "dropped",
+      "heat"
+    ]
+  },
+  "plumbing": {
+    "specific": [
+      {
+        "issue": "A hot water or steam scald",
+        "prevent": "Isolate and let lines cool; wear PPE.",
+        "respond": "Cool under running water for at least 10 minutes, remove clothing and jewellery that isn't stuck, cover loosely, and get medical help for anything larger than a small area."
+      },
+      {
+        "issue": "Pressure or water released when opening a line",
+        "prevent": "Isolate, drain and depressurise; open slowly.",
+        "respond": "Step back, close or re-isolate, and check nobody is hurt."
+      },
+      {
+        "issue": "A sewer or drain gas smell",
+        "prevent": "Ventilate and test; don't enter chambers.",
+        "respond": "Withdraw, keep others out, and call for a gas test."
+      },
+      {
+        "issue": "Contamination of the drinking water supply",
+        "prevent": "Flush and disinfect after work, and avoid cross-connections.",
+        "respond": "Isolate the supply, tell the facility manager, and don't use it until it is cleared."
+      },
+      {
+        "issue": "Flooding in a trench or room",
+        "prevent": "Know where the isolation valves are.",
+        "respond": "Isolate the supply, switch off power in the area if it is safe, and clear people out."
+      }
+    ],
+    "generic": [
+      "injury",
+      "incident",
+      "unexpected",
+      "permit",
+      "concern",
+      "inspector",
+      "gas",
+      "shock",
+      "tool",
+      "heat"
+    ]
+  },
+  "ceiling-grid": {
+    "specific": [
+      {
+        "issue": "Suspected asbestos found when a tile or board is lifted",
+        "prevent": "Get the HSE department's check before starting on an older ceiling.",
+        "respond": "Stop at once; don't break, brush or sweep it; keep people out; and don't resume until it has been tested. Note who was in the area."
+      },
+      {
+        "issue": "Someone falls through the ceiling",
+        "prevent": "Never step on tiles, boards or grid; use proper walkways and keep a standby outside the void.",
+        "respond": "Call emergency services, treat it as a possible spinal injury, and don't climb into the void without support and a plan."
+      },
+      {
+        "issue": "Contact with a live cable or light fitting in the void",
+        "prevent": "Isolate and prove dead; keep tools away from concealed cable.",
+        "respond": "Don't touch the person while they may be live; switch off at the source, then call for help and get a medical check."
+      },
+      {
+        "issue": "A section of grid or fittings coming down",
+        "prevent": "Disconnect and support fittings before releasing the section.",
+        "respond": "Clear the area below, support what you safely can, and have it inspected."
+      },
+      {
+        "issue": "Wasps, bats or snakes disturbed in the void",
+        "prevent": "Check with a torch before reaching in.",
+        "respond": "Back away calmly; first aid for stings or bites; get pest control before work resumes."
+      },
+      {
+        "issue": "A detector or sprinkler set off by dust or the work",
+        "prevent": "Agree detector isolation with the control room in advance and don't cover anything without approval.",
+        "respond": "Stop work and tell the control room; if sprinklers discharge, isolate power in the wet area and evacuate it."
+      }
+    ],
+    "generic": [
+      "injury",
+      "incident",
+      "unexpected",
+      "permit",
+      "concern",
+      "inspector",
+      "heat",
+      "sting",
+      "shock",
+      "dropped",
+      "power",
+      "fire",
+      "others"
+    ]
+  },
+  "ceiling-board": {
+    "specific": [
+      {
+        "issue": "Suspected asbestos found when a tile or board is lifted",
+        "prevent": "Get the HSE department's check before starting on an older ceiling.",
+        "respond": "Stop at once; don't break, brush or sweep it; keep people out; and don't resume until it has been tested. Note who was in the area."
+      },
+      {
+        "issue": "Someone falls through the ceiling",
+        "prevent": "Never step on tiles, boards or grid; use proper walkways and keep a standby outside the void.",
+        "respond": "Call emergency services, treat it as a possible spinal injury, and don't climb into the void without support and a plan."
+      },
+      {
+        "issue": "Contact with a live cable or light fitting in the void",
+        "prevent": "Isolate and prove dead; keep tools away from concealed cable.",
+        "respond": "Don't touch the person while they may be live; switch off at the source, then call for help and get a medical check."
+      },
+      {
+        "issue": "A heavy board dropping, or a wet board sagging and coming down",
+        "prevent": "Use two-person lifts or a board lifter, and stay out from under sagging or stained areas.",
+        "respond": "Clear the area, support the board before removing fixings, and take it down in small pieces."
+      },
+      {
+        "issue": "Board or plaster dust irritating the eyes and lungs",
+        "prevent": "Cut at floor level or wet-sand, with a respirator and goggles.",
+        "respond": "Stop and rinse the eyes with clean water; breathing trouble means medical advice."
+      },
+      {
+        "issue": "Wasps, bats or snakes disturbed in the void",
+        "prevent": "Check with a torch before reaching in.",
+        "respond": "Back away calmly; first aid for stings or bites; get pest control before work resumes."
+      }
+    ],
+    "generic": [
+      "injury",
+      "incident",
+      "unexpected",
+      "permit",
+      "concern",
+      "inspector",
+      "heat",
+      "sting",
+      "shock",
+      "dropped",
+      "power",
+      "fire",
+      "others"
+    ]
+  },
+  "ceiling-panel": {
+    "specific": [
+      {
+        "issue": "Suspected asbestos found when a tile or board is lifted",
+        "prevent": "Get the HSE department's check before starting on an older ceiling.",
+        "respond": "Stop at once; don't break, brush or sweep it; keep people out; and don't resume until it has been tested. Note who was in the area."
+      },
+      {
+        "issue": "Someone falls through the ceiling",
+        "prevent": "Never step on tiles, boards or grid; use proper walkways and keep a standby outside the void.",
+        "respond": "Call emergency services, treat it as a possible spinal injury, and don't climb into the void without support and a plan."
+      },
+      {
+        "issue": "Contact with a live cable or light fitting in the void",
+        "prevent": "Isolate and prove dead; keep tools away from concealed cable.",
+        "respond": "Don't touch the person while they may be live; switch off at the source, then call for help and get a medical check."
+      },
+      {
+        "issue": "Termite-damaged or rotten timber giving way",
+        "prevent": "Tap and probe timber before loading it, and support the ceiling before removing fixings.",
+        "respond": "Stop, clear below, support the ceiling and replace damaged timber before work continues."
+      },
+      {
+        "issue": "A fire from adhesive vapour or hot work, with PVC burning",
+        "prevent": "No ignition sources near adhesives, and keep PVC away from hot work.",
+        "respond": "Evacuate and raise the alarm — burning PVC gives off toxic smoke."
+      },
+      {
+        "issue": "Wasps, bats or snakes disturbed in the void",
+        "prevent": "Check with a torch before reaching in.",
+        "respond": "Back away calmly; first aid for stings or bites; get pest control before work resumes."
+      }
+    ],
+    "generic": [
+      "injury",
+      "incident",
+      "unexpected",
+      "permit",
+      "concern",
+      "inspector",
+      "heat",
+      "sting",
+      "shock",
+      "dropped",
+      "power",
+      "fire",
+      "others"
+    ]
+  },
+  "chemical-handling": {
+    "specific": [
+      {
+        "issue": "A splash to the eyes or skin",
+        "prevent": "Goggles with a face shield, chemical gloves and apron; eyewash and shower checked.",
+        "respond": "Flush for at least 15 minutes, remove contaminated clothing, get medical help and take the SDS."
+      },
+      {
+        "issue": "A toxic gas or vapour release, for example ammonia",
+        "prevent": "Know the wind, the muster point and the escape route; have the escape set ready.",
+        "respond": "Move upwind or crosswind to the muster point, don't go back for tools, and don't enter to help without training and equipment."
+      },
+      {
+        "issue": "A spill",
+        "prevent": "Secondary containment and the right spill kit nearby.",
+        "respond": "Stop the source if it is safe, keep ignition sources and people away, contain it, don't wash it to a drain, and report it."
+      },
+      {
+        "issue": "A fire involving a flammable chemical",
+        "prevent": "No ignition sources; bond and earth transfers.",
+        "respond": "Raise the alarm and evacuate; methanol burns with a flame that is hard to see, so don't assume it is out."
+      },
+      {
+        "issue": "The wrong or an unlabelled chemical in your hand",
+        "prevent": "Label everything; check the name and SDS before use.",
+        "respond": "Stop, don't use it, isolate the container and ask the supervisor to identify it."
+      },
+      {
+        "issue": "A line break spraying product",
+        "prevent": "Isolate, drain, flush and prove; open slowly.",
+        "respond": "Step back, close or re-isolate, treat anyone splashed as above, and report it."
+      }
+    ],
+    "generic": [
+      "injury",
+      "incident",
+      "unexpected",
+      "permit",
+      "concern",
+      "inspector",
+      "gas",
+      "fire",
+      "unwell",
+      "comms",
+      "others"
+    ]
+  },
+  "man-lift": {
+    "specific": [
+      {
+        "issue": "The platform won't lower, or the operator can't operate it",
+        "prevent": "Have a trained ground person who knows the emergency lowering.",
+        "respond": "Use the ground controls or the manual lowering; don't climb out; follow the rescue plan."
+      },
+      {
+        "issue": "A tilt or overload alarm",
+        "prevent": "Work on level, firm ground and within capacity.",
+        "respond": "Stop, lower following the manual, and reposition on safe ground."
+      },
+      {
+        "issue": "Someone trapped or crushed against structure",
+        "prevent": "Use a spotter, look up and around, and keep hands off the rails.",
+        "respond": "Lower using the ground controls, call emergency services, and treat for crush injury — specialist help may be needed."
+      },
+      {
+        "issue": "Contact with a power line",
+        "prevent": "Survey and keep the minimum approach distance.",
+        "respond": "The operator stays on the platform and warns others to stay away; leave only if there is a fire, jumping clear with feet together."
+      },
+      {
+        "issue": "Lightning or rising wind",
+        "prevent": "Agree the stop criteria.",
+        "respond": "Lower and leave the machine, and shelter."
+      }
+    ],
+    "generic": [
+      "injury",
+      "incident",
+      "unexpected",
+      "permit",
+      "concern",
+      "inspector",
+      "weather",
+      "power",
+      "dropped",
+      "shock",
+      "comms"
+    ]
+  },
+  "compressed-air": {
+    "specific": [
+      {
+        "issue": "A hose or coupling failing — hose whip",
+        "prevent": "Use rated hoses, whip checks, and inspect before use.",
+        "respond": "Shut off the supply at the source, stay clear until the hose stops moving, and tag out the hose."
+      },
+      {
+        "issue": "Air injected under the skin",
+        "prevent": "Never point air at anyone; use trigger guards.",
+        "respond": "Treat it as serious even if the wound looks minor: get medical attention urgently."
+      },
+      {
+        "issue": "A receiver, vessel or relief valve problem",
+        "prevent": "Don't tamper with it, and check the certificates.",
+        "respond": "Stop, isolate, clear the area and call the competent person."
+      },
+      {
+        "issue": "Debris thrown while blowing down",
+        "prevent": "Face shield and goggles, and low pressure.",
+        "respond": "Stop; eye injuries get medical care."
+      },
+      {
+        "issue": "A sudden loud blow-down",
+        "prevent": "Hearing protection and a warning to others.",
+        "respond": "Report ringing ears and arrange a hearing check."
+      }
+    ],
+    "generic": [
+      "injury",
+      "incident",
+      "unexpected",
+      "permit",
+      "concern",
+      "inspector",
+      "tool",
+      "others",
+      "unwell",
+      "dropped"
+    ]
+  },
+  "nitrogen-purging": {
+    "specific": [
+      {
+        "issue": "A worker collapsing near the purge",
+        "prevent": "Use an oxygen monitor and barricades, and test before anyone enters or works in the area.",
+        "respond": "Don't rush in — a rescuer can collapse too; rescue only with supplied air or SCBA; call emergency services, move the person to fresh air and start CPR if needed."
+      },
+      {
+        "issue": "An oxygen alarm sounding",
+        "prevent": "Monitor continuously where gas can collect.",
+        "respond": "Withdraw at once; don't return until it is ventilated and retested."
+      },
+      {
+        "issue": "Air and nitrogen lines mixed up",
+        "prevent": "Label and trace lines, and verify the gas before connecting.",
+        "respond": "Stop, disconnect safely, and trace and verify the lines before restarting."
+      },
+      {
+        "issue": "Over-pressure in the vessel being purged",
+        "prevent": "Relief protection and a pressure plan.",
+        "respond": "Stop the flow, isolate and clear the area."
+      },
+      {
+        "issue": "A hose or connection failure releasing nitrogen indoors",
+        "prevent": "Check connections and ventilate.",
+        "respond": "Stop the supply, evacuate and ventilate before returning."
+      }
+    ],
+    "generic": [
+      "injury",
+      "incident",
+      "unexpected",
+      "permit",
+      "concern",
+      "inspector",
+      "gas",
+      "comms",
+      "power",
+      "unwell"
+    ]
+  }
+};
